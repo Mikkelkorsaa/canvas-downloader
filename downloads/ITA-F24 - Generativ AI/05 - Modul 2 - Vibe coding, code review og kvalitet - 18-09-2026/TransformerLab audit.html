@@ -1,0 +1,243 @@
+<!doctype html><html><head><meta charset='utf-8'><title>TransformerLab audit</title></head><body><h1>TransformerLab audit</h1>
+<p><b>Due:</b> 2026-09-22T21:59:59Z</p>
+<link rel="stylesheet" href="https://instructure-uploads-eu.s3.eu-west-1.amazonaws.com/account_109130000000000001/attachments/668126/Loree-2.0-canvas%20%25281%2529.css"><h1>TransformerLab code audit</h1>
+<h2>Formål</h2>
+<p>I denne øvelse skal I undersøge TransformerLab som et vibe-codet produkt.</p>
+<p>I må gerne bruge en generativ AI som code reviewer, men AI’ens svar er ikke facit. Jeres opgave er at efterprøve dens påstande og vurdere, hvilke problemer der faktisk har betydning.</p>
+<p>Målet er ikke at finde flest mulige fejl. Målet er at finde få, veldokumenterede problemer og kunne forklare:</p>
+<ul>
+<li>
+<p>Hvad problemet er</p>
+</li>
+<li>
+<p>Hvor det findes</p>
+</li>
+<li>
+<p>Hvordan I har efterprøvet det</p>
+</li>
+<li>
+<p>Hvilken konsekvens det kan have</p>
+</li>
+<li>
+<p>Hvordan det eventuelt kan forbedres</p>
+</li>
+</ul>
+<h2>Materialer</h2>
+<ul>
+<li>
+<p>Spillet: <a href="https://ita-genai.netlify.app/" target="_blank">https://ita-genai.netlify.app/</a>&nbsp;</p>
+</li>
+<li>
+<p>Koden på GitHub: <a href="https://github.com/torill82-web/ita-genai" target="_blank">https://github.com/torill82-web/ita-genai</a>&nbsp;</p>
+</li>
+<li>
+<p>Auditkort: <a class="instructure_file_link instructure_scribd_file inline_disabled" title="Auditkort_TransformerLab.docx" href="https://eaaa.instructure.com/courses/33033/files/1700555?verifier=69050fd3-d7dc-43dc-9864-0477e387e37c&amp;wrap=1" target="_blank" data-api-endpoint="https://eaaa.instructure.com/api/v1/courses/33033/files/1700555" data-api-returntype="File"><strong>auditkort</strong></a></p>
+</li>
+</ul>
+<h2>Grupper og perspektiver</h2>
+<p>Arbejd i grupper på 3–4 personer. Hver gruppe får ét primært perspektiv:</p>
+<ol>
+<li>
+<p><strong>Funktionalitet og test</strong><br>Virker spillet som forventet? Kan regler, point, progression eller resultater brydes?</p>
+</li>
+<li>
+<p><strong>Arkitektur og vedligeholdelse</strong><br>Er koden forståelig, opdelt hensigtsmæssigt og mulig at ændre og teste?</p>
+</li>
+<li>
+<p><strong>Sikkerhed og data</strong><br>Er der realistiske risici i den nuværende version eller ved en senere udvidelse?</p>
+</li>
+<li>
+<p><strong>Brugervenlighed og tilgængelighed</strong><br>Kan forskellige brugere forstå, navigere og betjene spillet?</p>
+</li>
+</ol>
+<p>I må også notere faglige fejl eller misvisende forenklinger, hvis I opdager dem.</p>
+<h3>Mulige roller</h3>
+<ul>
+<li>
+<p><strong>AI-operatør:</strong> stiller spørgsmål til AI’en</p>
+</li>
+<li>
+<p><strong>Kodeefterforsker:</strong> finder de relevante steder i koden</p>
+</li>
+<li>
+<p><strong>Skeptiker:</strong> udfordrer AI’ens påstande</p>
+</li>
+<li>
+<p><strong>Dokumentarist:</strong> udfylder auditkortene</p>
+</li>
+</ul>
+<p>Hvis I er tre personer, kan to af rollerne kombineres.</p>
+<hr>
+<h2>Fase 1 – Undersøg spillet som bruger</h2>
+<p>Prøv spillet, før I læser koden.</p>
+<p>Undersøg blandt andet:</p>
+<ul>
+<li>
+<p>Kan man springe dele af spillet over?</p>
+</li>
+<li>
+<p>Kan man gentage øvelser eller få point på uventede måder?</p>
+</li>
+<li>
+<p>Passer slutrapporten til det, man faktisk har gjort?</p>
+</li>
+<li>
+<p>Hvad sker der, når man svarer forkert?</p>
+</li>
+<li>
+<p>Kan spillet gennemføres med tastatur uden mus?</p>
+</li>
+<li>
+<p>Hvad sker der ved forskellige skærmstørrelser?</p>
+</li>
+<li>
+<p>Er nogle forklaringer mere sikre eller kategoriske, end de burde være?</p>
+</li>
+</ul>
+<p>Formulér 2–4 hypoteser om mulige problemer. På dette tidspunkt behøver I ikke vide, om hypoteserne er korrekte.</p>
+<hr>
+<h2>Fase 2 – Brug AI som code reviewer</h2>
+<p>Åbn koden og brug en generativ AI til at undersøge jeres tildelte perspektiv.</p>
+<p>I kan tage udgangspunkt i denne prompt:</p>
+<blockquote>
+<p>Du er code reviewer på et mindre undervisningsspil skrevet i HTML, CSS og JavaScript.</p>
+<p>Undersøg koden for problemer inden for vores kategori: <strong>[indsæt kategori]</strong>.</p>
+<p>For hvert muligt problem skal du angive:</p>
+<ol>
+<li>
+<p>Den relevante fil, funktion eller det relevante kodebid</p>
+</li>
+<li>
+<p>Hvorfor det kan være et problem</p>
+</li>
+<li>
+<p>Hvordan vi selv kan efterprøve det</p>
+</li>
+<li>
+<p>Konsekvensen for bruger eller udvikler</p>
+</li>
+<li>
+<p>En mulig forbedring</p>
+</li>
+</ol>
+<p>Du må ikke antage, at noget er en sikkerhedsfejl, hvis en angriber ikke kan kontrollere de relevante data. Markér usikre vurderinger som hypoteser.</p>
+</blockquote>
+<p>I må gerne stille opfølgende spørgsmål og bede AI’en forklare bestemte kodebidder. I skal dog selv kontrollere, om dens henvisninger og konklusioner passer til den udleverede kode.</p>
+<hr>
+<h2>Fase 3 – Efterprøv og udfyld auditkort</h2>
+<p>Udvælg højst tre mulige fund. Kvalitet er vigtigere end antal.</p>
+<p>For hvert fund skal I:</p>
+<ol>
+<li>
+<p>Finde det relevante sted i koden</p>
+</li>
+<li>
+<p>Efterprøve problemet i spillet, hvis det er muligt</p>
+</li>
+<li>
+<p>Beskrive en realistisk konsekvens</p>
+</li>
+<li>
+<p>Vurdere problemets prioritet</p>
+</li>
+<li>
+<p>Foreslå en passende forbedring</p>
+</li>
+<li>
+<p>Beskrive, hvordan AI hjalp – og hvad I selv kontrollerede</p>
+</li>
+</ol>
+<p>Udfyld ét auditkort pr. fund.</p>
+<h3>I skal desuden afvise eller nedprioritere mindst ét AI-forslag</h3>
+<p>Forklar eksempelvis:</p>
+<ul>
+<li>
+<p>Hvorfor påstanden ikke passer til den aktuelle kode</p>
+</li>
+<li>
+<p>Hvorfor konsekvensen er overdrevet</p>
+</li>
+<li>
+<p>Hvorfor problemet kun opstår under bestemte betingelser</p>
+</li>
+<li>
+<p>Hvorfor noget er et bevidst designvalg frem for en fejl</p>
+</li>
+<li>
+<p>Hvorfor et korrekt problem alligevel har lav prioritet</p>
+</li>
+</ul>
+<p>Et fund er ikke dokumenteret, bare fordi AI’en siger, at det findes.</p>
+<hr>
+<h2>Fase 4 – Code review board</h2>
+<p>Hver gruppe vælger sit stærkeste fund.</p>
+<h3>Fremlæggelse</h3>
+<p>I har tre minutter til at præsentere:</p>
+<ul>
+<li>
+<p>Problemet</p>
+</li>
+<li>
+<p>Jeres konkrete belæg</p>
+</li>
+<li>
+<p>Konsekvensen</p>
+</li>
+<li>
+<p>Jeres prioritering</p>
+</li>
+<li>
+<p>En mulig forbedring</p>
+</li>
+</ul>
+<p>En anden gruppe får derefter ét minut til at udfordre fundet.</p>
+<p>De kan eksempelvis spørge:</p>
+<ul>
+<li>
+<p>Er det en reel fejl eller blot en hypotese?</p>
+</li>
+<li>
+<p>Kan problemet reproduceres?</p>
+</li>
+<li>
+<p>Er konsekvensen overdrevet?</p>
+</li>
+<li>
+<p>Er forbedringen realistisk?</p>
+</li>
+<li>
+<p>Kan løsningen skabe nye problemer?</p>
+</li>
+<li>
+<p>Bygger vurderingen på en skjult antagelse?</p>
+</li>
+</ul>
+<p>Efter spørgsmålet må gruppen fastholde, nuancere eller nedprioritere sit fund.</p>
+<hr>
+<h2>Kriterier for et stærkt auditkort</h2>
+<p>Et stærkt auditkort har:</p>
+<ul>
+<li>
+<p>En præcis henvisning til kode eller adfærd</p>
+</li>
+<li>
+<p>En reproducerbar observation eller test</p>
+</li>
+<li>
+<p>En konkret og realistisk konsekvens</p>
+</li>
+<li>
+<p>En begrundet prioritering</p>
+</li>
+<li>
+<p>Et forbedringsforslag, der passer til problemets størrelse</p>
+</li>
+<li>
+<p>En kritisk vurdering af AI’ens bidrag</p>
+</li>
+</ul>
+<p>I skal ikke rette koden som en del af opgaven.</p>
+<p>Hvis I bliver hurtigt færdige, kan I vælge ét fund og beskrive den mindst mulige kodeændring eller test, som kunne håndtere problemet.</p>
+<h2>Aflevering</h2>
+<p>Gruppen afleverer højst tre udfyldte auditkort.</p><script src="https://instructure-uploads-eu.s3.eu-west-1.amazonaws.com/account_109130000000000001/attachments/668127/Loree-2.0.js"></script>
+</body></html>

@@ -1,0 +1,4 @@
+TransformerLab - repetitionsspil
+  https://ita-genai.netlify.app/
+Koden til TransformerLab
+  https://github.com/torill82-web/ita-genai

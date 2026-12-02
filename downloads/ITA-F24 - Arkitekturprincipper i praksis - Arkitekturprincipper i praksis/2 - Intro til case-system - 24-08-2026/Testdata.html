@@ -1,0 +1,14 @@
+<!doctype html><html><head><meta charset='utf-8'><title>Testdata</title></head><body><h1>Testdata</h1>
+<link rel="stylesheet" href="https://instructure-uploads-eu.s3.eu-west-1.amazonaws.com/account_109130000000000001/attachments/668126/Loree-2.0-canvas%20%25281%2529.css"><p>En meget vigtig del af udviklingen af søgemaskinen er, at have styr på sine test data. Uden dem, kan man slet ikke afprøve hvordan den virker i produktion.</p>
+<p>Til søgemaskinen har man brug for mange filer med et realistisk indhold. Til det formål er<span>&nbsp;</span><a class="inline_disabled external" href="https://www.cs.cmu.edu/~enron/" target="_blank"><span>enron</span><span class="external_link_icon" role="presentation"><span class="screenreader-only">Links to an external site.</span></span></a><span>&nbsp;</span>datasættet helt perfekt, og er da også blevet brugt til rigtig meget. Det er et snapshot af en mail-server, hvor hver mail er skrevet i en fil, og hvor hver mailbox er en folder. Ligeledes er hver bruger også en folder. Se figur herunder.</p>
+<p><img style="display: block; margin-left: auto; margin-right: auto;" src="https://eaaa.instructure.com/courses/33075/files/1646504/preview?verifier=VbEwE5Q51z6uF6T6h18EIHgwfGKB0Uzs0Bg64EIu" alt="Screenshot 2024-08-30 at 10.56.41.png" width="500" height="193" data-api-endpoint="https://eaaa.instructure.com/api/v1/courses/33075/files/1646504" data-api-returntype="File" loading="lazy"></p>
+<p>&nbsp;</p>
+<p style="text-align: center;"><em>Filstruktur for mailserver</em></p>
+<p>Der er lavet tre datasæt i files seData.zip, som kan hentes<span>&nbsp;</span><span class="instructure_file_holder link_holder instructure_file_link_holder"><a class="instructure_file_link inline_disabled" title="seData.zip" href="https://eaaa.instructure.com/courses/33075/files/1646533?verifier=cNtLIMtGywgzlEyAGo9UX6oF4aH7B8RJw3wIA9vK&amp;wrap=1" target="_blank" data-api-endpoint="https://eaaa.instructure.com/api/v1/courses/33075/files/1646533" data-api-returntype="File">her</a><span role="presentation"><span> (</span></span></span>fylder 100mb). De tre datasæt:</p>
+<ul>
+<li>small - et lille antal (13) mails i en folder. Kan bruges til funktionel test.</li>
+<li>Medium - cirka 5000 mails i cirka 20 mailbokse for en bruger. Kan bruges til funktionel test - og en start på performance test.</li>
+<li>Large - cirka 50000 mails for 15 brugere. Kan bruges til performance test.</li>
+</ul>
+<p>Derudover er selvfølgelig også hele datasættet fra enron som indeholder cirka 500.000 mails.&nbsp;</p><script src="https://instructure-uploads-eu.s3.eu-west-1.amazonaws.com/account_109130000000000001/attachments/668127/Loree-2.0.js"></script>
+</body></html>

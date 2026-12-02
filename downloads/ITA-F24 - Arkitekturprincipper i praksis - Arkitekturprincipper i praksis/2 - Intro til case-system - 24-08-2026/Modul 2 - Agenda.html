@@ -1,0 +1,49 @@
+<!doctype html><html><head><meta charset='utf-8'><title>Modul 2 - Agenda</title></head><body><h1>Modul 2 - Agenda</h1>
+<link rel="stylesheet" href="https://instructure-uploads-eu.s3.eu-west-1.amazonaws.com/account_109130000000000001/attachments/668126/Loree-2.0-canvas%20%25281%2529.css"><h4><strong>Introduktion til casen</strong></h4>
+<p><strong>Forberedelse</strong></p>
+<ul>
+<li>Check at jeres favorit IDE til .net er fungerende på jeres computer og at I har .net sdk version 10 installeret. Hent kildekode til casen <a class="inline_disabled" href="https://github.com/oleeriksen/SearchSystem" target="_blank">her</a>&nbsp; - og orienter jer i koden.</li>
+<li>Læs siden <a title="Testdata" href="https://eaaa.instructure.com/courses/33075/pages/testdata" data-course-type="wikiPages" data-published="true" data-api-endpoint="https://eaaa.instructure.com/api/v1/courses/33075/pages/testdata" data-api-returntype="Page">Testdata</a>&nbsp;</li>
+</ul>
+<p><strong>Agenda</strong></p>
+<p>1. Hvad er en søgemaskine?</p>
+<ul>
+<li>Indeksering</li>
+<li>Søgning</li>
+<li>Datamodellen</li>
+</ul>
+<p>2. Demo</p>
+<p>3. Opgave 1 løses.</p>
+<p>4. Code walk-through</p>
+<ul>
+<li>Arkitektur</li>
+<li>Indexer - crawler</li>
+<li>console search</li>
+</ul>
+<p>5. Opgave 2, 3, ... løses. Hvis I har andre opgaver, som I er nysgerrige på, så er I mere end velkommen til at kaste jer over dem. Del gerne jeres ideer med mig inden I går i krig. Måske jeg kan hjælpe jer i den rigtige retning eller forhindre I forsøger at løse for stor en opgave.</p>
+<p>&nbsp;</p>
+<p><strong>Opgaver</strong></p>
+<p><em>Opgave 1</em><br>Få søgemaskinen til at køre på jeres computer. I skal</p>
+<ol>
+<li>Koden er sat op til at køre via .net 10. Sørg for at det er installeret på jeres computer.</li>
+<li>Søgemaskinen kan anvende Sqlite eller Postgres som database. Hvis I går med SQLite anbefales det at installere en sqlite browser - se<span>&nbsp;</span><a class="inline_disabled external" href="https://sqlitebrowser.org/dl/" target="_blank"><span>https://sqlitebrowser.org/dl/</span><span class="external_link_icon" role="presentation"><span class="screenreader-only">Links to an external site.</span></span></a>.</li>
+<li>Sørge for at builde alle projekter og eventuelt opdatere nuget packages.</li>
+<li>Lægge nogle dokumenter i folderen til indexering. I kan selv lave nogle eller bruge nogle af dem<span>&nbsp;i filen&nbsp;<span class="instructure_file_holder link_holder instructure_file_link_holder">seData.zip.</span></span></li>
+<li>Opdatere Shared.Paths så stien til databasen peger på databasen. Hvis I bruger postgres skal databasen oprettes inden indexeren kører.</li>
+<li>Opdatere Indexer.Config så stien til hvor filerne der skal indekeres ligger er korrekt.</li>
+<li>Kør indexer</li>
+<li>Inspicér databasen, check at alle dokumenter er indexeret og lav nogle stikprøver mht hvilke ord der er indexeret.</li>
+<li>Kør searchConsole. Afprøv med forespørgsler på først 1 ord, så 2 ord og tilsidst flere end 2 ord. Check både hit og ikke hit.</li>
+</ol>
+<p><em>Opgave 2<br></em>Som det er nu, vil indekseren afslutte med at udskrive lidt statistik fra indexeringen og de 10 første ord der blev indekseret. Output kan fx. se således ud:</p>
+<pre>DONE! used 986905.577<br>Indexed 50850 documents<br>Number of different words: 292796<br>The first 10 is:<br>&lt;Message, 1&gt;<br>&lt;ID, 2&gt;<br>&lt;6184043, 3&gt;<br>&lt;1075857585289, 4&gt;<br>&lt;JavaMail, 5&gt;<br>&lt;evans, 6&gt;<br>&lt;thyme, 7&gt;<br>&lt;Date, 8&gt;<br>&lt;Tue, 9&gt;<br>&lt;28, 10&gt;</pre>
+<p>Heraf fremgår det, at processen med at indeksere de cirka 50.000 dokumenter tog knap 1000 sekunder (godt 15 min) og at der blev fundet knap 300.000 forskellige ord.</p>
+<p>Lav det om så indekseringen afsluttes med, at der informeres om tidsforbrug, antal dokumenter og hvor mange ord der er indekseret. Derefter spørges til hvor mange ord man vil se. Derefter vises det ønskede antal med deres hyppighed, men de ord der forekommer hyppigst, skal vises først. Så sidste det af output kunne være:</p>
+<pre>&lt;Message, 1&gt; - 48342<br>&lt;ID, 2&gt; - 47234<br>&lt;mail, 12&gt; - 47124<br>&lt;the, 45&gt; - 46847<br>...&nbsp;</pre>
+<p><em>Opgave 3</em><br>I versionen er søgningen<span>&nbsp;</span><strong>case sensitiv</strong>. Sørg for brugeren selv kan slå dette fra eller til. Det kan gøres ved, at ConsoleSearch ikke bare kan modtage queries, men også kommandoer, så brugeren kan indtaste "/casesensitive=on" hvis søgningerne skal være case sensitive (som de er nu), og indtaste "/casesensitive=off", hvis søgningerne ikke skal være case sensitive. Alternativt - eller til at starte med - kan I gøre det ved at oprette en Config klasse med en attribut med navn CaseSensitive af type boolean.</p>
+<p><em>Opgave 4</em><br>Når man søger, får man info om tidspunkt for indeksering af dokumenter. Sørg for at brugeren vælger dette til eller fra. Det kan gøres ved brugeren kan skrive "/timestamp=on", hvis de skal med i resultatlisten eller "/timestamp=off", hvis det ikke skal med. Alternativt - eller til at starte med - kan I gøre det ved at have en attribut med navn<span>&nbsp;</span>ViewTimeStamps<span>&nbsp;</span>af type boolean i en konfiguration.</p>
+<p><em>Opgave 5</em><br>Som det er nu, vises de 10 "bedste" dokumenter som resultat af en søgning. Sæt dette til 20. Derefter, sørg for at brugeren kan vælge dette, fx ved kommandoen "/results=15" for at få de 15 bedste, eller "/results=all" for at få vist alle. Alternativt - eller til at starte med - kan I gøre det ved, at have en attribut i en Config klasse, som repræsenterer denne mulige begrænsning. En simpel type for dette kunne være int? - altså en int, som kan være null. Her kunne "reglen" så være, at hvis den er null, skal man se alle resultater, ellers er dens værdi grænsen for hvor mange resultater der skal vises.</p>
+<p><em>Opgave 6 - svær - måske i projektet?</em><br>Udvid søgemaskinen med mulighed for mønstersøgning. Forestil jer at domænet er politi og at de i forbindelse med en forbrydelse har en del af en nummerplade, fx. de ved den starter med BJ og ender på 7. De vil nu gerne finde alle steder hvor dette nummer kan være anført. Med såkaldte wildcard eller regulære udtryk kunne et mønster være følgende "BJ????7". Alle ord på 7 tegn, startende med BJ og slutter med 7 vil matche dette mønster. I et mønster kan bruges enten '?' som står for netop et vilkårligt tegn, mens '*' står for et vilkårligt antal (også ingen) tegn. Til at søge efter ovennævnte nummerplade, kunne man bruge et lidt simplere mønster, nemlig "BJ*7". Men det vil matche ord som bestemt ikke angiver en nummerplade. Hvorfor det?<br>Resultatet af en mønstersøgning skal være alle de dokumenter, som indeholder et ord, som matcher søgeordet. Derudover skal resultatet vise de ord fra dokumentet som der matches på. Derved kunne output komme til at se således ud:</p>
+<pre>enter search terms - q for quit<br>BJ????7<br>Pattern Search<br>1: /Users/peter/documents/2019/obs/05-12.txt -- contains 3 matching terms:<br>BJ12347, BJERGE7, BJ73857<br><br>2: /Users/John/documents/2017/contacts/12_17.txt -- contains 1 matching term:<br>BJ43567</pre>
+<p>I den første version af mønstersøgning er det en god idé at lave det, så der kun kan søges på et mønster og ikke i kombination med almindelige søgeord.</p><script src="https://instructure-uploads-eu.s3.eu-west-1.amazonaws.com/account_109130000000000001/attachments/668127/Loree-2.0.js"></script>
+</body></html>

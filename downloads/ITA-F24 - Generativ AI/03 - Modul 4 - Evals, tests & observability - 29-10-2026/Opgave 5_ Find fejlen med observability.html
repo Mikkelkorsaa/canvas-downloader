@@ -1,0 +1,280 @@
+<!doctype html><html><head><meta charset='utf-8'><title>Opgave 5: Find fejlen med observability</title></head><body><h1>Opgave 5: Find fejlen med observability</h1>
+<p><b>Due:</b> no due date</p>
+<link rel="stylesheet" href="https://instructure-uploads-eu.s3.eu-west-1.amazonaws.com/account_109130000000000001/attachments/668126/Loree-2.0-canvas%20%25281%2529.css"><p><strong><span>Arbejdsform:</span></strong><span> Projektgrupper</span><br><strong><span>Tid:</span></strong><span> Ca. 20 minutter</span></p>
+<h2><span>Formål</span></h2>
+<p><span>Et dårligt AI-output fortæller jer, </span><strong><span>at</span></strong><span> noget gik galt. Det fortæller ikke nødvendigvis, </span><strong><span>hvorfor</span></strong><span> det gik galt.</span></p>
+<p><span>I denne opgave skal I planlægge, hvilke spor jeres løsning skal gemme, så I kan rekonstruere én konkret kørsel og finde den sandsynlige årsag til et dårligt resultat.</span></p>
+<p><span>I skal ikke nødvendigvis implementere logging eller tracing i dag. Opgaven er at udarbejde et </span><strong><span>observability-kort</span></strong><span> for jeres egen løsning.</span></p>
+<h2><span>Tre centrale begreber</span></h2>
+<ul>
+<li>
+<p><strong><span>Logs:</span></strong><span> Oplysninger om enkelte hændelser, fejl eller kald.</span></p>
+</li>
+<li>
+<p><strong><span>Traces:</span></strong><span> Sammenhængen mellem de forskellige trin i én bestemt kørsel.</span></p>
+</li>
+<li>
+<p><strong><span>Metrics:</span></strong><span> Tal, der viser mønstre på tværs af mange kørsler.</span></p>
+</li>
+</ul>
+<p><span>Et trace kan eksempelvis vise hele vejen fra brugerens input til det endelige output. En metric kan efterfølgende vise, hvor ofte bestemte fejl opstår.</span></p>
+<h2><span>1. Vælg en testcase</span></h2>
+<p><span>Vælg én testcase fra jeres mini-eval-sæt, hvor:</span></p>
+<ul>
+<li>
+<p><span>Løsningen allerede gav et dårligt resultat, eller</span></p>
+</li>
+<li>
+<p><span>Der er en realistisk risiko for, at noget kan gå galt.</span></p>
+</li>
+</ul>
+<p><span>Beskriv kort:</span></p>
+<p><strong><span>Testcase:</span></strong></p>
+<blockquote>
+<p><span>…</span></p>
+</blockquote>
+<p><strong><span>Det dårlige resultat kunne være:</span></strong></p>
+<blockquote>
+<p><span>…</span></p>
+</blockquote>
+<h2><span>2. Gå gennem hele kørslen</span></h2>
+<p><span>Forestil jer, at testcasen er blevet kørt, og resultatet ikke bestod jeres rubric.</span></p>
+<p><span>Gå gennem løsningen fra venstre mod højre:</span></p>
+<p><strong><span>Brugerinput → prompt og kontekst → retrieval og tools → modeloutput → evaluering og feedback</span></strong></p>
+<p><span>Ved hvert trin skal I beskrive mindst ét konkret spor, som kan hjælpe jer med at rekonstruere kørslen.</span></p>
+<h3><span>Eksempler på relevante spor</span></h3>
+<ul>
+<li>
+<p><strong><span>Brugerinput:</span></strong><span> Det præcise spørgsmål, det valgte dokument eller den ønskede handling.</span></p>
+</li>
+<li>
+<p><strong><span>Prompt og kontekst:</span></strong><span> Versionen af systemprompten og den kontekst, der blev sendt til modellen.</span></p>
+</li>
+<li>
+<p><strong><span>Retrieval og tools:</span></strong><span> Hentede tekstudsnit, dokument-id’er, tool-kald, argumenter og fejlbeskeder.</span></p>
+</li>
+<li>
+<p><strong><span>Modeloutput:</span></strong><span> Modellens rå svar, før det eventuelt blev ændret eller formateret.</span></p>
+</li>
+<li>
+<p><strong><span>Evaluering og feedback:</span></strong><span> Rubric-score, eval-resultat og menneskelig feedback.</span></p>
+</li>
+</ul>
+<h2><span>3. Udfyld observability-kortet</span></h2>
+<table>
+<tbody>
+<tr>
+<th><span>Trin</span></th>
+<th><span>Hvilket konkret spor vil I gemme?</span></th>
+<th><span>Hvad kan sporet hjælpe jer med at undersøge?</span></th>
+<th><span>Skal noget anonymiseres eller undlades?</span></th>
+</tr>
+<tr>
+<td><strong><span>Brugerinput</span></strong></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong><span>Prompt og kontekst</span></strong></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong><span>Retrieval og tools</span></strong></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong><span>Modeloutput</span></strong></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong><span>Evaluering og feedback</span></strong></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><span>Hvis et trin ikke findes i jeres løsning, kan I fjerne det. Hvis jeres løsning har flere trin, eksempelvis routing, flere modeller eller agent-handlinger, skal I tilføje dem.</span></p>
+<h2><span>4. Forbind sporene</span></h2>
+<p><span>Alle spor fra den samme kørsel skal kunne forbindes.</span></p>
+<p><span>Beskriv:</span></p>
+<ul>
+<li>
+<p><span>Hvordan får en kørsel et entydigt ID?</span></p>
+</li>
+<li>
+<p><span>Hvordan forbindes input, tool-kald, output og evaluering?</span></p>
+</li>
+<li>
+<p><span>Hvilke versionsoplysninger skal gemmes?</span></p>
+</li>
+<li>
+<p><span>Hvordan kan I finde præcis den kørsel, som gav et dårligt resultat?</span></p>
+</li>
+</ul>
+<p><span>Et trace-id kan eksempelvis forbinde alle hændelser fra én kørsel.</span></p>
+<h2><span>5. Find den sandsynlige fejl</span></h2>
+<p><span>Brug observability-kortet til at opstille mindst to mulige forklaringer på det dårlige resultat.</span></p>
+<table>
+<tbody>
+<tr>
+<th><span>Mulig forklaring</span></th>
+<th><span>Hvilke spor kan be- eller afkræfte forklaringen?</span></th>
+</tr>
+<tr>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><span>Fejlen kan eksempelvis ligge i:</span></p>
+<ul>
+<li>
+<p><span>Brugerens input</span></p>
+</li>
+<li>
+<p><span>Den anvendte prompt</span></p>
+</li>
+<li>
+<p><span>Manglende eller forkert kontekst</span></p>
+</li>
+<li>
+<p><span>Retrieval</span></p>
+</li>
+<li>
+<p><span>Et tool-kald</span></p>
+</li>
+<li>
+<p><span>Selve modeloutputtet</span></p>
+</li>
+<li>
+<p><span>Efterbehandling eller formatering</span></p>
+</li>
+<li>
+<p><span>Evaluatoren</span></p>
+</li>
+</ul>
+<h2><span>6. Vælg 2–4 metrics</span></h2>
+<p><span>Vælg nogle få tal, der kan hjælpe jer med at opdage mønstre på tværs af mange kørsler.</span></p>
+<p><span>Det kan eksempelvis være:</span></p>
+<ul>
+<li>
+<p><span>Andel outputs, der består rubricen</span></p>
+</li>
+<li>
+<p><span>Gennemsnitlig rubric-score</span></p>
+</li>
+<li>
+<p><span>Andel kørsler uden relevante kilder</span></p>
+</li>
+<li>
+<p><span>Antal fejl i tool-kald</span></p>
+</li>
+<li>
+<p><span>Antal afvisninger eller eskaleringer</span></p>
+</li>
+<li>
+<p><span>Svartid</span></p>
+</li>
+<li>
+<p><span>Token- eller API-forbrug</span></p>
+</li>
+</ul>
+<table>
+<tbody>
+<tr>
+<th><span>Metric</span></th>
+<th><span>Hvad kan den fortælle jer?</span></th>
+<th><span>Hvornår bør I reagere?</span></th>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2><span>Husk databeskyttelse</span></h2>
+<p><span>Observability betyder ikke, at alt skal gemmes.</span></p>
+<p><span>Overvej blandt andet:</span></p>
+<ul>
+<li>
+<p><span>Indeholder input eller dokumenter personoplysninger?</span></p>
+</li>
+<li>
+<p><span>Kan følsomme oplysninger anonymiseres eller maskeres?</span></p>
+</li>
+<li>
+<p><span>Hvem skal have adgang til sporene?</span></p>
+</li>
+<li>
+<p><span>Hvor længe er det nødvendigt at gemme dem?</span></p>
+</li>
+<li>
+<p><span>Kan formålet opfyldes med færre oplysninger?</span></p>
+</li>
+</ul>
+<h2><span>Kvalitetstjek observability-kortet</span></h2>
+<p><span>Undersøg, om kortet gør jer i stand til at besvare:</span></p>
+<ul>
+<li>
+<p><span>Hvad sendte brugeren ind?</span></p>
+</li>
+<li>
+<p><span>Hvilken prompt, kontekst og version blev anvendt?</span></p>
+</li>
+<li>
+<p><span>Hvilke kilder eller tools påvirkede resultatet?</span></p>
+</li>
+<li>
+<p><span>Hvad producerede modellen oprindeligt?</span></p>
+</li>
+<li>
+<p><span>Hvordan blev outputtet vurderet?</span></p>
+</li>
+<li>
+<p><span>Kan hele kørslen findes igen uden at gemme unødvendige eller følsomme oplysninger?</span></p>
+</li>
+</ul>
+<h2><span>Resultat</span></h2>
+<p><span>Når tiden er gået, skal gruppen have:</span></p>
+<ul>
+<li>
+<p><span>Valgt én konkret testcase</span></p>
+</li>
+<li>
+<p><span>Et observability-kort for hele kørslen</span></p>
+</li>
+<li>
+<p><span>Mindst to mulige forklaringer på et dårligt resultat</span></p>
+</li>
+<li>
+<p><span>2–4 relevante metrics</span></p>
+</li>
+<li>
+<p><span>Overvejet, hvilke oplysninger der ikke bør gemmes</span></p>
+</li>
+</ul>
+<p><span>Gem resultatet. Det skal indgå i jeres samlede eval-charter og bruges i den afsluttende peer review.</span></p><script src="https://instructure-uploads-eu.s3.eu-west-1.amazonaws.com/account_109130000000000001/attachments/668127/Loree-2.0.js"></script>
+</body></html>

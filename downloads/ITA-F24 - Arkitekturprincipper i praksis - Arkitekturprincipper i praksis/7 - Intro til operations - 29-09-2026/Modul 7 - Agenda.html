@@ -1,0 +1,107 @@
+<!doctype html><html><head><meta charset='utf-8'><title>Modul 7 - Agenda</title></head><body><h1>Modul 7 - Agenda</h1>
+<link rel="stylesheet" href="https://instructure-uploads-eu.s3.eu-west-1.amazonaws.com/account_109130000000000001/attachments/668126/Loree-2.0-canvas%20%25281%2529.css"><h2><strong>Tema: Skalering af operations</strong></h2>
+<p>&nbsp;</p>
+<h3 id="hvad-er-operations" data-source-line="17"><span style="color: #2b7abc;"><strong>Emne 1: Hvad er Operations?</strong></span></h3>
+<p>Operations refererer til de daglige aktiviteter og processer, der sikrer en organisations systemer og tjenester fungerer optimalt. Det omfatter vedligeholdelse af infrastruktur, overvågning af systempræstationer og håndtering af uforudsete hændelser. Gennem effektiv operations management kan en organisation opretholde kontinuerlig drift og levere pålidelig service til sine brugere. For eksempel kræver driften af et netværk konstant overvågning for at identificere og løse eventuelle flaskehalse, hvilket sikrer hurtig og stabil forbindelse for alle brugere.</p>
+<p><strong>Forberedelse:</strong></p>
+<ul>
+<li>Fra bogen [Abbott&amp;Fisher2015] læs eller skim over følgende:
+<ul>
+<li><strong>kap. 8 - Managing Incidents and Problems</strong><span>&nbsp;</span>(16 sider)
+<ul>
+<li>Fokus på:
+<ul>
+<li>hvad er en “incident” og hvad er et “problem” jf. ITIL</li>
+<li>Livscyklus for “Incidents og problems”</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><strong>kap. 10 - Controlling Changes in Production Environments</strong><span>&nbsp;</span>(18 sider)
+<ul>
+<li>Fokus på hvad er “Change” og “Change identification &amp; management”</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<hr>
+<p><span style="font-size: 18pt;"><span style="color: #2b7abc;"><strong>Emne 2: </strong></span><strong style="font-family: inherit;"><span style="color: #2b7abc;">Dokumentation af arkitektur med UML og C4</span></strong></span></p>
+<p>Det er vigtigt at beskrive sin arkitektur korrekt og et godt diagram gør det nemmere at forklare hvordan dine arkitekturvalg er ført ud i livet. Så derfor tager vi et grundlæggende blik på UML diagrammer og C4-modellen for arkitekturbeskrivelse, så du kan anvende dem til at visualisere og dokumentere software- og infrastrukturarkitektur — herunder systemer der driftes i cloud- og containerbaserede miljøer som Kubernetes.</p>
+<p>C4-modellen er en struktureret tilgang til at beskrive softwarearkitektur på tværs af fire niveauer af abstraktion — fra det overordnede forretningsperspektiv til den tekniske implementering. Den bruges til at skabe et fælles sprog mellem udviklere, arkitekter og driftsfolk, så alle kan forstå systemets struktur, komponenter, og hvordan de spiller sammen i et konkret driftsmiljø.</p>
+<p><strong>Forberedelse:</strong></p>
+<ul>
+<li>Skim igennem <a class="inline_disabled" title="Link" href="https://www.geeksforgeeks.org/system-design/deployment-diagram-unified-modeling-languageuml/" target="_blank">Deployment Diagram in Unified Modeling Language(UML)</a></li>
+<li>Læs Simon Brown’s<span>&nbsp;</span><a href="https://c4model.com/introduction">C4 Model - Introduction</a><span> med fokus på diagrammerne for “Context”, “Containers” og “Components”, </span>for at forstå de 4 C’er i metoden. <em>Læs gerne mere af hans online e-bog</em>.</li>
+<li>Undersøg hvordan du laver C4 diagrammerne med f.eks.<span>&nbsp;</span><strong>draw.io-applikationen</strong>. Her er et godt sted at starte:<span>&nbsp;</span><a href="https://www.drawio.com/blog/c4-modelling">Create C4 models and diagrams</a></li>
+<li><strong><em>For de nysgerrige:</em></strong> Adam Polak’s artikel<span>&nbsp;</span><a href="https://tsh.io/blog/how-to-document-your-architecture/">How to document software architecture?</a><span>&nbsp;</span></li>
+</ul>
+<hr>
+<h3 id="intro-til-kubernetes" data-source-line="41"><strong><span style="color: #2b7abc;">Emne 3: Intro til Kubernetes</span></strong></h3>
+<p>Kubernetes er en open source platform designet til at automatisere implementering, skalering og administration af containeriserede applikationer. Det fungerer som en grundlæggende teknologi i moderne operations-miljøer ved at orkestrere containeriserede workloads og tjenester, hvilket forenkler håndteringen af komplekse systemer. Ved at implementere Kubernetes kan organisationer opnå højere fleksibilitet og skalerbarhed i deres applikationsdrift. For eksempel kan en virksomhed bruge Kubernetes til automatisk at skalere sine applikationer op eller ned baseret på realtidsbelastning, hvilket optimerer ressourcer og forbedrer ydeevnen.</p>
+<p><strong>Forberedelse:</strong></p>
+<ul>
+<li><strong><em>Refresh:</em></strong> Docker images&nbsp;
+<ul>
+<li>Læs:<span>&nbsp;</span><i class="fa-solid fa-file" aria-hidden="true"></i><span>&nbsp;</span>[Docker docs]<span>&nbsp;</span><a href="https://docs.docker.com/build/building/best-practices/">Building best practices</a>.</li>
+</ul>
+</li>
+<li>Læs/skim overbliks dokumentation fra <strong><em>Kubernetes site</em></strong>:
+<ul>
+<li><i class="fa-solid fa-file" aria-hidden="true"></i><span>&nbsp;</span><a href="https://kubernetes.io/docs/concepts/overview/">Overview</a></li>
+<li><i class="fa-solid fa-file" aria-hidden="true"></i><span>&nbsp;</span><a href="https://kubernetes.io/docs/concepts/architecture/">Cluster Architecture</a></li>
+<li><i class="fa-solid fa-file" aria-hidden="true"></i><span>&nbsp;</span><a href="https://kubernetes.io/docs/concepts/containers/">Containers</a></li>
+<li><i class="fa-solid fa-file" aria-hidden="true"></i><span>&nbsp;</span><a href="https://kubernetes.io/docs/concepts/workloads/">Workloads</a></li>
+<li><i class="fa-solid fa-file" aria-hidden="true"></i><span>&nbsp;</span><a href="https://kubernetes.io/docs/concepts/services-networking/service/">Services</a></li>
+</ul>
+</li>
+<li>Deployment til Kubernetes:
+<ul>
+<li><i class="fa-solid fa-video" aria-hidden="true"></i><span>&nbsp;</span>[Nick Chapsas]<span>&nbsp;</span><a href="https://www.youtube.com/watch?v=cNlxPKy_NPA">How to deploy .NET apps to Kubernetes</a></li>
+<li><i class="fa-solid fa-file" aria-hidden="true"></i><span>&nbsp;</span><a href="https://minikube.sigs.k8s.io/docs/start/?arch=%2Fwindows%2Fx86-64%2Fstable%2F.exe+download">minikube start</a></li>
+</ul>
+</li>
+</ul>
+<hr>
+<h3 id="supplerende-litteratur" data-source-line="60"><strong>Supplerende Litteratur</strong></h3>
+<p>Her er nogle interessante artikler og video som supplerer, tilføjer, eller beskriver på en alternativ måde, indholdet i dagens emner:</p>
+<ul>
+<li><i class="fa-solid fa-video" aria-hidden="true"></i><span>&nbsp;</span>[TechWorld with Nana]<span>&nbsp;</span><a href="https://www.youtube.com/watch?v=VnvRFRk_51k">What is Kubernetes | Kubernetes explained in 15 mins</a><span>&nbsp;</span>[Video]
+<ul>
+<li>Video med overordnet gennemgang af Kubernetes kerne koncepter</li>
+</ul>
+</li>
+<li><i class="fa-solid fa-video" aria-hidden="true"></i><span>&nbsp;</span>[TechWorld with Nana]<span>&nbsp;</span><a href="https://www.youtube.com/watch?v=9_s3h_GVzZc">Docker vs Kubernetes vs Docker Swarm | Comparison in 5 mins</a><span>&nbsp;</span>[Video]
+<ul>
+<li>Video svarer på “Hvorfor bruger vi Kubernetes og ikke bare Docker Swarm?”</li>
+</ul>
+</li>
+<li><i class="fa-solid fa-video" aria-hidden="true"></i><span>&nbsp;</span>[TechWorld with Nana]<span>&nbsp;</span><a href="https://www.youtube.com/watch?v=Krpb44XR0bk">Kubernetes Components explained! Pods, Services, Secrets, ConfigMap</a><span>&nbsp;</span>[Video: 18 min]</li>
+<li><a href="https://bsdnet.github.io/posts/kubernetes-service-illustrated/">Kubernetes Service Illustrated</a>
+<ul>
+<li>En god artikel som beskriver nøgleordene omkring<span>&nbsp;</span><strong>Service</strong>-konceptet i Kubernetes - fokus på arkitektur diagrammerne 😉</li>
+</ul>
+</li>
+</ul>
+<hr>
+<h3 id="arbejdsspørgsmål" data-source-line="74"><strong>Arbejdsspørgsmål</strong></h3>
+<p><strong>Operations:</strong></p>
+<ul>
+<li>Hvad omfatter operations i en organisations daglige drift?</li>
+<li>Hvordan bidrager effektiv operations management til kontinuerlig servicelevering?</li>
+<li>På hvilke måder kan overvågning af systemer forbedre ydeevnen og stabiliteten?</li>
+</ul>
+<p><strong>UML &amp; C4 Diagrammer:</strong></p>
+<ul>
+<li>Hvad er formålet med C4-modellen, og hvorfor bruges den i arkitekturdokumentation?</li>
+<li>Hvilke forskelle er der mellem de fire niveauer i C4-modellen (Context, Container, Component, Code)?</li>
+<li>Hvordan adskiller et C4-diagram sig fra et UML deployment-diagram, og hvordan kan de supplere hinanden?</li>
+<li>Hvis du skulle beskrive et IT-system, du kender – hvilke containere ville det bestå af (f.eks. frontend, backend, database)?</li>
+</ul>
+<p><strong>Introduktion til Kubernetes:</strong></p>
+<ul>
+<li>Hvad er Kubernetes, og hvad bruges det til i moderne IT-miljøer?</li>
+<li>Hvordan hjælper Kubernetes med at opnå fleksibilitet og skalerbarhed i applikationsdrift?</li>
+<li>Giv et eksempel på, hvordan en organisation kan anvende Kubernetes til at optimere ressourcer.</li>
+</ul><script src="https://instructure-uploads-eu.s3.eu-west-1.amazonaws.com/account_109130000000000001/attachments/668127/Loree-2.0.js"></script>
+</body></html>

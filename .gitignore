@@ -1,2 +1,7 @@
-downloads/
 __pycache__/
+
+# Over GitHub's 100 MB file limit; fetch it again from Canvas with the script
+downloads/ITA-F24 - Machine Learning/17 - Week_09 - NLP. Quod. 4 Nov/model.safetensors
+
+# Exam lists with other students' names, kept out of the public repo
+downloads/Info til ITA-F24 fra studieadministrationen/**/Eksamensliste*.pdf

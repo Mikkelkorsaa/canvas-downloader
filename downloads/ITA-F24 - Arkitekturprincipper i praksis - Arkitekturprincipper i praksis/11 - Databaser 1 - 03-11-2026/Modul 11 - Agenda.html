@@ -1,0 +1,127 @@
+<!doctype html><html><head><meta charset='utf-8'><title>Modul 11 - Agenda</title></head><body><h1>Modul 11 - Agenda</h1>
+<link rel="stylesheet" href="https://instructure-uploads-eu.s3.eu-west-1.amazonaws.com/account_109130000000000001/attachments/668126/Loree-2.0-canvas%20%25281%2529.css"><h2 id="dagens-emner"><span style="color: #0e68b3;">Dagens emner</span></h2>
+<ul>
+<li>Volumes i K8s</li>
+<li>Databaser i Kubernetes</li>
+</ul>
+<hr>
+<h2 id="læsevejledning-til-forberedelsen"><span style="color: #0e68b3;">Læsevejledning til forberedelsen</span></h2>
+<p><strong>Formål med dagens lektion:</strong> I skal forstå, hvordan en container i Kubernetes kan gemme data, så de overlever, at en pod bliver nedlagt eller flyttet, og hvorfor det er en forudsætning for at køre en database i Kubernetes. I skal også kunne vurdere, hvilke udfordringer og valg der følger med at drive og skalere en database i Kubernetes. Det centrale spørgsmål I skal kunne besvare efter forberedelsen er: <em>“Hvordan sikrer vi, at data overlever pod-genstarter i Kubernetes, og hvornår giver det mening at køre og skalere en database i Kubernetes frem for at gøre det på anden vis?”</em></p>
+<p>Litteraturen dækker to sammenhængende emner. Nedenfor er en anbefalet rækkefølge, fokuspunkter for hver kilde, samt spørgsmål I bør kunne svare på inden lektionen.</p>
+<hr>
+<h3 id="1-volumes-i-k8s"><span style="color: #0e68b3;">1. Volumes i K8s</span></h3>
+<p><strong>[<a href="http://Kubernetes.io">Kubernetes.io</a>] <a href="https://kubernetes.io/docs/concepts/storage/volumes">Volumes | Kubernetes Concepts</a></strong><br>Start her. Den officielle dokumentation er grundlaget for resten af dagen: Før man kan tale om databaser i Kubernetes, skal man forstå, hvad en volumen er, og hvad der sker med data, når en pod forsvinder. Skim typelisten og læs grundigt introduktionen.</p>
+<p><em>Fokuspunkter:</em></p>
+<ul>
+<li>Hvad er en <strong>volumen</strong>, og hvordan monteres den i en eller flere containere i samme pod? Hvilke to problemer løser volumener (data delt mellem containere og data, der overlever en container)?</li>
+<li>Hvad er forskellen på <strong>ephemeral</strong> og <strong>persistente</strong> volumener, og hvad sker der med data i hver type, når en pod slettes eller genstartes?</li>
+<li>Hvorfor vil man typisk bruge persistente volumener til databaser og andre stateful workloads?</li>
+</ul>
+<p><strong>[Urlichs] Introduction to Kubernetes Volumes (&amp; Practical Example)</strong><br>Supplerer den officielle dokumentation med en mere praksisnær gennemgang. Brug den til at få øje på, hvordan en pod, et claim og selve lageret hænger sammen.</p>
+<p><em>Fokuspunkter:</em></p>
+<ul>
+<li>Hvordan hænger <strong>PersistentVolume</strong> (PV) og <strong>PersistentVolumeClaim</strong> (PVC) sammen? Hvem opretter hvad, og hvordan “binder” et claim sig til en passende volumen?</li>
+<li>Hvad betyder <strong>adgangstilstande</strong> som <code>ReadWriteOnce</code> og <code>ReadWriteMany</code>, og hvad har det af betydning, når flere pods skal bruge samme volumen?</li>
+<li>Hvad sker der med data, når en PVC slettes (<strong>reclaim policy</strong>), og hvorfor er det vigtigt for en database?</li>
+</ul>
+<p><em>Forbered et svar på:</em> Hvilke krav stiller en database til sit lager (latens, throughput, IOPS, tilgængelighed), og hvordan påvirker det valget mellem lager på selve noden og lager over netværket? Vi skal arbejde med emnet i en øvelse i undervisningen.</p>
+<hr>
+<h3 id="2-databaser-i-kubernetes"><span style="color: #0e68b3;">2. Databaser i Kubernetes</span></h3>
+<p>Kilderne er ordnet fra “hvorfor er det svært at køre en database i Kubernetes” over principperne for skalerbare databaser og AKF-kuben til en konkret måde at installere Postgres i Kubernetes på.</p>
+<p><strong>[Google] <a href="https://cloud.google.com/blog/products/databases/to-run-or-not-to-run-a-database-on-kubernetes-what-to-consider">To run or not to run a database on Kubernetes: What to consider</a></strong><br>Start med denne artikel. Den giver et nøgternt overblik over fordele og ulemper og sætter rammen for, hvad resten af dagens litteratur skal vurderes op imod.</p>
+<p><em>Fokuspunkter:</em></p>
+<ul>
+<li>Hvorfor øger det <strong>kompleksiteten</strong>, at en database kører i Kubernetes, sammenlignet med en administreret databasetjeneste? Hvilke ekstra lag kommer til (pods, StatefulSets, lagring, netværk)?</li>
+<li>Hvorfor gør pods’ “flygtighed” (de kan genstartes eller flyttes) risikoen for <strong>datatab</strong> og fejlhåndtering større?</li>
+<li>Hvilke typer databaser, og hvilke funktioner (indbygget replikering, failover, sharding), gør en database mere egnet til Kubernetes, og hvilke ville man undgå?</li>
+</ul>
+<p><strong>[Timescale] <a href="https://www.timescale.com/learn/building-a-scalable-database">Building a Scalable Database</a></strong><br>Flytter fokus fra Kubernetes til selve databasen: hvad vil det sige at skalere en database, og hvad koster det?</p>
+<p><em>Fokuspunkter:</em></p>
+<ul>
+<li>Hvad er forskellen på <strong>vertikal</strong> og <strong>horisontal</strong> skalering af en database, og hvor ligger begrænsningerne ved den vertikale?</li>
+<li>Hvilke kompromisser (trade-offs) nævnes mellem skalerbarhed, performance og konsistens?</li>
+<li>Hvilke principper for en skalerbar database kan I genkende fra jeres egen søgemaskine?</li>
+</ul>
+<p><strong>[Abbott&amp;Fisher2015] Kapitel 24 – Splitting Databases for Scale (ca. 20 sider, s. 375–394; fokus på afsnittet “Practical Use of the Database Cube”)</strong><br>Kernen i dagens litteratur. Kapitlet anvender AKF Scale Cube på databaser og giver et sprog til at tale om, <em>hvordan</em> man deler en database op. Læs hele kapitlet i det tempo, I kan, men brug mest tid på afsnittet om praktisk brug.</p>
+<p><em>Fokuspunkter:</em></p>
+<ul>
+<li>Hvad står de tre akser for, når de anvendes på databaser? <strong>X-aksen</strong> er kloning/replikering af hele datasættet, <strong>Y-aksen</strong> er opdeling efter betydning (funktion, ressource, data-affinitet), og <strong>Z-aksen</strong> er opdeling efter en attribut, der slås op ved forespørgslen (fx kunde, bruger-id).</li>
+<li>Hvorfor er x-aksen ofte det første, man implementerer, og hvilke begrænsninger har den (antal replikaer, replikeringsforsinkelse og konsistens, data vokser stadig)? Hvilke spørgsmål foreslår kapitlet for at afgøre, om replikerede data er tilstrækkelige?</li>
+<li>Hvad er fordelene og ulemperne ved y- og z-aksen, og hvorfor er z-aksen ofte den dyreste at implementere (kode skal kunne finde det rigtige sted, data skal flyttes)?</li>
+<li>Hvordan bruger eBay (e-handel) og B2B SaaS-eksemplet de tre akser sammen, og hvorfor er en enkelt akse alene sjældent nok, bl.a. af hensyn til tilgængelighed?</li>
+<li>Hvordan bruges <strong>sharding/partitionering</strong> i kapitlets søgeeksempel (data opdelt i N dele, en aggregator der samler svarene, kloner pr. del), og hvad skal man gøre, hvis det er hhv. transaktionerne eller datamængden, der vokser?</li>
+<li>Hvad siger kapitlet om, hvornår man skal vælge hvilken akse, og om at designe, så man ikke spærrer for fremtidige opdelinger?</li>
+</ul>
+<p><em>Forbered et svar på:</em> Forestil jer, at jeres søgemaskines database skal køre i Kubernetes og skal kunne klare ti gange så meget trafik. Hvilke af kuben’s akser ville I tage i brug først, og hvad skal I have styr på omkring persistens, performance og sikkerhed, før I tør gøre det?</p>
+<hr>
+<h3 id="nøglebegreber-i-skal-kunne-forklare"><span style="color: #0e68b3;">Nøglebegreber I skal kunne forklare</span></h3>
+<table>
+<thead>
+<tr>
+<th>Begreb</th>
+<th>Kilde</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Volumen; ephemeral vs. persistent volumen</td>
+<td><a href="http://Kubernetes.io">Kubernetes.io</a> (Volumes)</td>
+</tr>
+<tr>
+<td>PersistentVolume (PV) og PersistentVolumeClaim (PVC)</td>
+<td><a href="http://Kubernetes.io">Kubernetes.io</a> (Volumes), Urlichs</td>
+</tr>
+<tr>
+<td>Adgangstilstande (<code>ReadWriteOnce</code>, <code>ReadWriteMany</code>) og reclaim policy</td>
+<td>Urlichs</td>
+</tr>
+<tr>
+<td>Stateful workloads og behovet for persistens</td>
+<td><a href="http://Kubernetes.io">Kubernetes.io</a> (Volumes), Google Cloud</td>
+</tr>
+<tr>
+<td>Kompleksitet, performance, persistens, sikkerhed og skalering ved databaser i Kubernetes</td>
+<td>Google Cloud</td>
+</tr>
+<tr>
+<td>Vertikal vs. horisontal skalering</td>
+<td>Timescale, Abbott &amp; Fisher kap. 24</td>
+</tr>
+<tr>
+<td>Trade-off mellem skalerbarhed, performance og konsistens</td>
+<td>Timescale</td>
+</tr>
+<tr>
+<td>AKF Scale Cube for databaser (x-, y- og z-akse)</td>
+<td>Abbott &amp; Fisher kap. 24</td>
+</tr>
+<tr>
+<td>Replikering og replikeringsforsinkelse</td>
+<td>Abbott &amp; Fisher kap. 24</td>
+</tr>
+<tr>
+<td>Sharding/partitionering</td>
+<td>Abbott &amp; Fisher kap. 24</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h3 id="refleksionsspørgsmål-til-forberedelse"><span style="color: #0e68b3;">Refleksionsspørgsmål til forberedelse</span></h3>
+<p>Kom gerne med tanker om følgende til lektionen – vi tager udgangspunkt i dem i diskussionen:</p>
+<ol>
+<li>Hvilke krav stiller jeres applikation og database til performance, persistens og sikkerhed i en Kubernetes-opsætning?</li>
+<li>Hvilke krav stiller en database til sine volumener, og hvordan bør de sættes op i en produktionsklynge, som skal skaleres?</li>
+<li>Hvordan kan I vælge arkitektur (replikering, sharding, partitionering) for at opnå skalerbarhed, og hvilken akse i kuben ville I begynde med?</li>
+<li>Hvilke trade-offs ser I mellem kompleksitet og automatisering i Kubernetes-miljøer?</li>
+<li>Hvilke systemer eller databaser er mere velegnede til Kubernetes, og hvilke ville I undgå?</li>
+</ol>
+<hr>
+<h3 id="bibliografi"><span style="color: #0e68b3;">Bibliografi</span></h3>
+<ul>
+<li>[<a href="http://Kubernetes.io">Kubernetes.io</a>]&nbsp; <a href="https://kubernetes.io/docs/concepts/storage/volumes"><em>Volumes | Kubernetes Concepts</em></a></li>
+<li>[Urlichs]&nbsp; <a href="https://www.youtube.com/watch?v=qnlgJkntS1k"><em>Introduction to Kubernetes Volumes (&amp; Practical Example)</em></a></li>
+<li>[Abbott&amp;Fisher2015] Abbott, Martin L. &amp; Fisher, Michael T. <em>The Art of Scalability</em>, Kapitel 24 – <a href="https://www.oreilly.com/library/view/art-of-scalability/9780134031408/ch24.xhtml"><em>Splitting Databases for Scale</em></a> (bogkapitel, s. 375–394)</li>
+<li>[Timescale] <a href="https://www.timescale.com/learn/building-a-scalable-database"><em>Building a Scalable Database</em></a></li>
+<li>[Google Cloud] <a href="https://cloud.google.com/blog/products/databases/to-run-or-not-to-run-a-database-on-kubernetes-what-to-consider"><em>To run or not to run a database on Kubernetes: What to consider</em></a></li>
+</ul><script src="https://instructure-uploads-eu.s3.eu-west-1.amazonaws.com/account_109130000000000001/attachments/668127/Loree-2.0.js"></script>
+</body></html>

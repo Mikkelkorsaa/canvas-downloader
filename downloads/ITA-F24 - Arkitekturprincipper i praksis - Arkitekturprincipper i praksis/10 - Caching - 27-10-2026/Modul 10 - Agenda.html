@@ -1,0 +1,46 @@
+<!doctype html><html><head><meta charset='utf-8'><title>Modul 10 - Agenda</title></head><body><h1>Modul 10 - Agenda</h1>
+<link rel="stylesheet" href="https://instructure-uploads-eu.s3.eu-west-1.amazonaws.com/account_109130000000000001/attachments/668126/Loree-2.0-canvas%20%25281%2529.css"><h2>Tema: Caching</h2>
+<p>&nbsp;</p>
+<h2 id="forberedelse">Forberedelse</h2>
+<blockquote>
+<p>Inden I møder op til undervisningen må I gerne sørge for at jeres søgemaskine er containerized og udstyret med OpenTelemetry support,&nbsp; og at I som minimum kan se jeres log- og performancedata med Grafana&nbsp;</p>
+</blockquote>
+<hr>
+<h3 id="emne-caching"><span style="color: #0e68b3;"><strong>Emne: Caching</strong></span></h3>
+<p><strong>Caching</strong> er en teknik til midlertidig lagring af data, som sandsynligvis vil blive genbrugt. Formålet er at reducere svartider og belastning på databaser eller eksterne services ved at gemme resultater tættere på applikationen eller brugeren.</p>
+<p>Caching bruges bredt i moderne softwareudvikling — fra webapplikationer og API’er til databaser og operativsystemer — og er en central del af arbejdet med at optimere <strong>performance</strong> og <strong>skalerbarhed</strong>.</p>
+<p>I skal kende de grundlæggende begreber:</p>
+<ul>
+<li><strong>Cache hit</strong>: Når en forespørgsel kan besvares direkte fra cachen.</li>
+<li><strong>Cache miss</strong>: Når data ikke findes i cachen og skal hentes fra kilden.</li>
+<li><strong>Skrivestrategier</strong>: Hvordan og hvornår data opdateres i cachen (fx <em>write-through</em> eller <em>write-back</em>).</li>
+<li><strong>Udsættelsesstrategi (eviction)</strong>: Hvornår data fjernes fra cachen (fx <em>Least Recently Used</em>).</li>
+<li><strong>Cachetyper</strong>: Lokale (hukommelsesbaserede) caches og distribuerede caches, der deles mellem flere instanser.</li>
+</ul>
+<p>Caching kan anvendes i mange lag af et system – fra browseren til databaseniveau – og er en af de mest effektive måder at forbedre brugeroplevelsen og systemets samlede ydeevne på.</p>
+<p><strong>Læs/skim:</strong></p>
+<ul>
+<li>Abbott &amp; Fisher<span style="font-size: 12px;"> - </span>kapitel 25 – <em>Caching for Performance and Scale</em> (15 sider)</li>
+</ul>
+<p><strong>Opgave:</strong><br>Forbered jer på at forklare caching-begreberne og give eksempler på, hvor caching kunne implementeres i jeres løsning. Overvej, hvilke data der er mest oplagte at cache, og hvilke strategier der kan sikre både høj hastighed og datakonsistens.</p>
+<hr>
+<h3 id="emne-distribueret-caching-med-redis"><span style="color: #0e68b3;"><strong>Emne: Distribueret caching med Redis</strong></span></h3>
+<p>I komplekse systemer, hvor flere instanser af en applikation kører parallelt (f.eks. i <strong>microservice-arkitekturer</strong> eller <strong>cloudmiljøer</strong>), er lokal caching ikke tilstrækkelig. Her anvendes i stedet <strong>distribueret caching</strong>, hvor cache-data deles mellem instanser for at sikre ensartet og hurtig adgang til information på tværs af systemet.</p>
+<p><strong>Redis</strong> er et af de mest udbredte værktøjer til dette formål. Det fungerer som en <strong>in-memory data store</strong>, der muliggør lynhurtig læsning og skrivning af data. Redis understøtter forskellige cachemønstre – fx <em>query caching</em>, <em>session caching</em> og <em>object caching</em> – og kan nemt integreres med applikationer skrevet i mange forskellige sprog og frameworks.</p>
+<p>Distribueret caching med Redis bruges til at:</p>
+<ul>
+<li>Reducere belastningen på databaser og forbedre svartider.</li>
+<li>Dele cache-data på tværs af flere applikationsinstanser.</li>
+<li>Øge systemets <strong>skalerbarhed</strong> og <strong>robusthed</strong> ved at håndtere store mængder samtidige forespørgsler.</li>
+<li>Implementere avancerede strategier som <em>cache invalidation</em>, <em>replication</em> og <em>failover</em> for høj tilgængelighed.</li>
+</ul>
+<p>I cloud- og Kubernetes-miljøer kan Redis desuden køres som en del af infrastrukturen via en <strong>Redis Operator</strong> eller som en administreret tjeneste (fx Azure Cache for Redis eller AWS ElastiCache).</p>
+<p><strong>Læs/skim:</strong></p>
+<ul>
+<li>[<a href="http://Redis.io">Redis.io</a>] <a href="https://redis.io/learn/howtos/solutions/microservices/caching">How to use Redis for Query Caching</a></li>
+<li>[Microsoft Learn] <a href="https://learn.microsoft.com/en-us/aspnet/core/performance/caching/distributed?view=aspnetcore-8.0">Distributed caching in ASP.NET Core</a></li>
+<li>[Eliyathamby] <a href="https://medium.com/geekculture/distributed-caching-pattern-for-microservices-with-redis-d95ea7c0e8f8">Distributed Caching Pattern for Microservices with Redis Kubernetes</a></li>
+</ul>
+<p><strong>Opgave:</strong><br>Forbered jer på at forklare, hvordan Redis kan bruges som distribueret cache i et microservice-miljø. Overvej, hvordan data synkroniseres mellem instanser, hvordan cache invalidering håndteres i Redis, og hvilke fordele dette giver i forhold til performance og skalerbarhed.</p>
+<hr><script src="https://instructure-uploads-eu.s3.eu-west-1.amazonaws.com/account_109130000000000001/attachments/668127/Loree-2.0.js"></script>
+</body></html>

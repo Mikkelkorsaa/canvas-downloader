@@ -1,0 +1,47 @@
+<!doctype html><html><head><meta charset='utf-8'><title>Opgave 3 - programmér prompt chaining</title></head><body><h1>Opgave 3 - programmér prompt chaining</h1>
+<p><b>Due:</b> no due date</p>
+<link rel="stylesheet" href="https://instructure-uploads-eu.s3.eu-west-1.amazonaws.com/account_109130000000000001/attachments/668126/Loree-2.0-canvas%20%25281%2529.css"><p><strong><span>Formål:</span></strong><span> Du skal bygge et workflow med flere modelkald, hvor koden automatisk bruger svaret fra ét trin som input til det næste.</span></p>
+<p><span>Brug PDF-læsningen og modelkaldet fra de foregående opgaver.</span></p>
+<h3><span>Dit workflow</span></h3>
+<p><span>Programmet skal gennemføre følgende trin:</span></p>
+<ol start="1">
+<li>
+<p><strong><span>Læs dokumentet:</span></strong><span> Udtræk teksten fra PDF’en.</span></p>
+</li>
+<li>
+<p><strong><span>Udtræk hovedpointer:</span></strong><span> Kald modellen, og bed den finde dokumentets fem vigtigste pointer.</span></p>
+</li>
+<li>
+<p><strong><span>Skriv et resumé:</span></strong><span> Send hovedpointerne videre til et nyt modelkald, som skriver et resumé på højst 150 ord.</span></p>
+</li>
+<li>
+<p><strong><span>Gem resultaterne:</span></strong><span> Gem både hovedpointer og resumé, så du kan undersøge mellemresultatet.</span></p>
+</li>
+</ol>
+<p><span>Det er din kode, der skal styre rækkefølgen og sende teksten videre. Du skal ikke kopiere mellem svarene manuelt.</span></p>
+<h3><span>Krav til din løsning</span></h3>
+<ul>
+<li>
+<p><span>Der skal være mindst to separate modelkald.</span></p>
+</li>
+<li>
+<p><span>Det andet kald skal bruge resultatet fra det første.</span></p>
+</li>
+<li>
+<p><span>Hvert trin skal have en tydelig opgave.</span></p>
+</li>
+<li>
+<p><span>Programmet skal vise, hvilket trin det er nået til.</span></p>
+</li>
+<li>
+<p><span>Mellemresultaterne skal være tilgængelige efter kørslen.</span></p>
+</li>
+</ul>
+<h3><span>Undersøg resultatet</span></h3>
+<p><span>Læs hovedpointerne og resuméet. Find ud af, om eventuelle fejl opstår i første eller andet modelkald.</span></p>
+<p><span>Lav derefter en sammenligning: Bed modellen skrive et resumé direkte fra dokumentteksten i ét kald. Brug samme model og samme krav til længde.</span></p>
+<h3><span>Du er færdig, når …</span></h3>
+<p><span>Én start af programmet gennemfører hele kæden, og du kan vise forskellen på resultatet fra kæden og resultatet fra ét direkte kald.</span></p>
+<p><strong><span>Tænk over:</span></strong><span> Gav de ekstra trin en forbedring? Hvor ville du placere et kontrolpunkt, hvis workflowet skulle bruges i praksis?</span></p>
+<p><span>Mønstret kommer fra Anthropics </span><a href="https://www.anthropic.com/engineering/building-effective-agents"><span>Building effective agents</span></a><span>.</span></p><script src="https://instructure-uploads-eu.s3.eu-west-1.amazonaws.com/account_109130000000000001/attachments/668127/Loree-2.0.js"></script>
+</body></html>

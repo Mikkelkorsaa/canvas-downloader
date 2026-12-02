@@ -1,0 +1,200 @@
+<!doctype html><html><head><meta charset='utf-8'><title>Modul 9 - Agenda</title></head><body><h1>Modul 9 - Agenda</h1>
+<link rel="stylesheet" href="https://instructure-uploads-eu.s3.eu-west-1.amazonaws.com/account_109130000000000001/attachments/668126/Loree-2.0-canvas%20%25281%2529.css"><h2 id="dagens-emner">Dagens emner</h2>
+<ul>
+<li>Performance – performancetest og stresstest</li>
+<li>OpenTelemetry med Prometheus – instrumentering og monitorering af metrikker</li>
+</ul>
+<hr>
+<h2 id="læsevejledning-til-forberedelsen"><span style="color: #0e68b3;"><strong>Læsevejledning til forberedelsen</strong></span></h2>
+<blockquote>
+<p>Inden I møder op til undervisningen må I gerne sørge for, at jeres søgemaskine er containerized og udstyret med Loki-kompatibel logging (NLog), og at I som minimum kan se jeres logdata med Grafana.</p>
+</blockquote>
+<p><strong>Formål med dagens lektion:</strong> I skal forstå, hvordan man undersøger, om et system performer og tåler pres, og hvordan man gør systemet i stand til at fortælle det selv ved at instrumentere det med metrikker, som kan indsamles, lagres og visualiseres. Det centrale spørgsmål I skal kunne besvare efter forberedelsen er: <em>“Hvordan planlægger vi en performancetest af vores løsning, og hvordan får vi de metrikker, der skal til for at analysere resultatet – fra instrumentering i koden til et dashboard i Grafana?”</em></p>
+<p>Litteraturen dækker to sammenhængende emner. Nedenfor er en anbefalet rækkefølge, cirka tidsforbrug og fokuspunkter for hver kilde, samt spørgsmål I bør kunne svare på inden lektionen.</p>
+<hr>
+<h3 id="1-performance-ca-30-min"><span style="color: #0e68b3;"><strong>1. Performance</strong></span></h3>
+<p><strong>[Abbott&amp;Fisher2015] Kapitel 17 – Performance and Stress Testing (17 sider, s. 273–290)</strong><br>Start her. Kapitlet viser, hvordan performance- og stresstests indgår som en struktureret del af udviklingsprocessen. Performancetests (inkl. load testing) sikrer, at systemet lever op til kravene under normale forhold, mens stresstests afdækker systemets grænser og robusthed under ekstrem belastning. Det giver rammen for resten af dagen: Hvilke målinger har vi brug for, og hvorfor?</p>
+<p><em>Fokuspunkter:</em></p>
+<ul>
+<li>Hvad er målet med <strong>performancetest</strong>, og hvordan hænger det sammen med <strong>load testing</strong> og en <strong>SLA</strong>? Load testing måler fx responstid, throughput og ressourceforbrug og er ikke ment til at finde systemets bristepunkt.</li>
+<li>Gennemgå tabellen på side 280, <strong>Summary of Performance Testing Steps</strong> (de 7 trin). Hvorfor skal testmiljøet ligne produktionsmiljøet, hvad kan man gå på kompromis med (fx færre servere), og hvad sker der med resultaternes troværdighed, hvis miljøet afviger for meget?</li>
+<li>Hvordan bruges <strong>80/20-reglen (Pareto)</strong> til at vælge testene? Hvad er forskellen på fx <strong>endurance-</strong>, <strong>most used-</strong>, <strong>most visible-</strong> og <strong>komponenttests</strong>?</li>
+<li>Hvordan analyseres data, fx ved at sammenligne med tidligere releases, og hvorfor kan en pludselig <em>forbedring</em> også være et varsel om et problem?</li>
+<li>Kig nærmere på tabellen på side 285–286, <strong>Summary of Stress Testing Steps</strong> (de 8 trin). Hvordan adskiller stresstest sig fra load testing, og hvad er forskellen på <strong>positiv</strong> og <strong>negativ</strong> stresstest (fx Netflix’ Chaos Monkey)?</li>
+<li>Hvorfor skal man starte en stresstest med at <strong>identificere formålet</strong> (baseline, fejl og recovery, tab af ressourcer, samspil mellem services), og hvorfor skal man beslutte, <strong>hvad der skal monitoreres</strong>, <em>før</em> testen udføres?</li>
+<li>Hvorfor er det at <strong>skabe belastningen</strong> (trin 6) det sværeste trin i en stresstest?</li>
+<li>Hvordan bidrager de to testtyper til skalerbarhed gennem <strong>headroom</strong>, <strong>change control</strong> og <strong>risikostyring</strong>?</li>
+</ul>
+<p><em>Forbered et svar på:</em> Hvad er forskellen på en performancetest og en stresstest? Forestil jer en enkel performancetest af jeres søgemaskine: Hvilke succeskriterier og metrikker ville I vælge, og hvordan ville I bruge resultaterne til at forbedre ydeevne og stabilitet? Vi skal arbejde med emnet i en øvelse i undervisningen.</p>
+<hr>
+<h3 id="2-opentelemetry-med-prometheus-ca-105-min"><span style="color: #0e68b3;"><strong>2. OpenTelemetry med Prometheus&nbsp;</strong></span></h3>
+<p>Næste trin er at <strong>instrumentere løsningen med metrikker</strong> og opsætte en <strong>monitoreringsinfrastruktur</strong>, så vi kan måle, visualisere og analysere performance gennem <em>observability</em>, altså indsigt i systemets tilstand baseret på metrikker, traces og logs. OpenTelemetry indsamler data fra applikationen, Prometheus lagrer og overvåger metrikkerne, og Grafana visualiserer dem. Kilderne er ordnet fra overblik, over arkitektur og opsætning, til konkret kode i .NET.</p>
+<p><strong>[<a href="http://opentelemetry.io">opentelemetry.io</a>] <a href="https://opentelemetry.io/docs/what-is-opentelemetry/">What is OpenTelemetry?</a>&nbsp;</strong><br>Kort introduktion, der placerer OpenTelemetry i landskabet og forklarer, hvorfor et standardiseret framework til telemetri er nyttigt.</p>
+<p><em>Fokuspunkter:</em></p>
+<ul>
+<li>Hvad er OpenTelemetry, og hvilke typer telemetridata (metrikker, traces og logs) dækker det?</li>
+<li>Hvorfor er en fælles standard for instrumentering en fordel frem for at binde sig til ét monitoreringsværktøj?</li>
+</ul>
+<p><strong>[<a href="http://opentelemetry.io">opentelemetry.io</a>] <a href="https://opentelemetry.io/docs/concepts/">OpenTelemetry Concepts</a>&nbsp;</strong><br>Her får I begrebsapparatet, som de øvrige kilder bygger videre på. Skim siden, og brug mest tid på de begreber, der handler om metrikker.</p>
+<p><em>Fokuspunkter:</em></p>
+<ul>
+<li>Forskellen på <strong>observability</strong>, <strong>signaler</strong> (metrics, traces, logs) og <strong>instrumentering</strong>.</li>
+<li>Hvordan hænger API, SDK og exporter sammen, og hvad er deres roller?</li>
+<li>Hvad betyder det, at telemetri sendes videre til en backend (fx Prometheus)?</li>
+</ul>
+<p><strong>[TechWorld with Nana] <a href="https://www.youtube.com/watch?v=h4Sl21AKiDg">How Prometheus Monitoring works | Prometheus Architecture explained</a> (video, ca. 20 min)</strong><br>Video om, hvordan Prometheus er bygget op, og hvordan data kommer ind og bliver gjort tilgængeligt.</p>
+<p><em>Fokuspunkter:</em></p>
+<ul>
+<li>Hvad er Prometheus’ opgave, og hvilke hovedkomponenter består arkitekturen af?</li>
+<li>Hvordan <strong>scraper</strong> Prometheus metrikker (pull) fra de tjenester, der skal overvåges, og hvad betyder det for, hvordan applikationen skal eksponere dem?</li>
+<li>Hvad er en <strong>tidsserie</strong>, og hvordan bliver metrikdata lagret og forespurgt?</li>
+</ul>
+<p><strong>[TechWorld with Nana] <a href="https://www.youtube.com/watch?v=QoDqxm7ybLc">Setup Prometheus Monitoring on Kubernetes using Helm and Prometheus Operator | Part 1</a> (video, ca. 25 min)</strong><br>Viser, hvordan monitoreringsstakken sættes op i Kubernetes med Helm. Det er den praktiske infrastruktur, jeres søgemaskine skal rapportere til.</p>
+<p><em>Fokuspunkter:</em></p>
+<ul>
+<li>Hvilke dele installeres, når Prometheus sættes op i Kubernetes med Helm og Prometheus Operator?</li>
+<li>Hvordan finder Prometheus de tjenester, der skal scrapes, og hvordan hænger det sammen med Grafana?</li>
+</ul>
+<p><strong>[<a href="http://opentelemetry.io">opentelemetry.io</a>] <a href="https://opentelemetry.io/docs/languages/dotnet/metrics/">OpenTelemetry .NET metrics</a>&nbsp;</strong><br>Oversigtsside, der oversætter OpenTelemetrys metrik-begreber til .NET og viser, hvad der findes af vejledninger, fx til <a href="http://ASP.NET">ASP.NET</a> Core og eksport til Prometheus og Grafana.</p>
+<p><em>Fokuspunkter:</em></p>
+<ul>
+<li>Hvad er metrikker i OpenTelemetry .NET: målinger af, hvordan et program opfører sig under kørsel?</li>
+<li>Hvilke emner dækker dokumentationen (<a href="http://ASP.NET">ASP.NET</a> Core, Prometheus og Grafana, metric instruments, best practices), og hvad kan I bruge den til, når I selv skal instrumentere?</li>
+</ul>
+<p><strong>[<a href="http://opentelemetry.io">opentelemetry.io</a>] <a href="https://opentelemetry.io/docs/languages/dotnet/metrics/getting-started-aspnetcore/">Getting started with metrics - ASP.NET Core</a>&nbsp;</strong><br>Et konkret eksempel på at slå metrikker til i en <a href="http://ASP.NET">ASP.NET</a> Core-applikation. Eksemplet eksporterer til konsollen i stedet for til Prometheus, men opsætningen er den samme, som I skal bruge.</p>
+<p><em>Fokuspunkter:</em></p>
+<ul>
+<li>Hvilke NuGet-pakker skal installeres (<code>OpenTelemetry.Extensions.Hosting</code>, <code>OpenTelemetry.Instrumentation.AspNetCore</code> og en exporter)?</li>
+<li>Hvordan konfigureres OpenTelemetry i <code>Program.cs</code> med <code>AddOpenTelemetry()</code>, ressourceinformation og <code>WithMetrics()</code>?</li>
+<li>Hvilke metrikker får man gratis ved at tilføje <code>AddAspNetCoreInstrumentation()</code> (fx varighed, metode, rute og statuskode for HTTP-kald)?</li>
+<li>Hvad er en exporter, og hvad ville der skulle ændres for at sende data til Prometheus i stedet for konsollen?</li>
+</ul>
+<p><strong>[<a href="http://opentelemetry.io">opentelemetry.io</a>] <a href="https://opentelemetry.io/docs/languages/dotnet/metrics/instruments/">Metric instruments</a>&nbsp;</strong><br>Her går vi fra de metrikker, man får gratis, til jeres egne målinger. Siden viser, hvordan man opretter en <code>Meter</code> og vælger den rigtige type instrument til det, man vil måle.</p>
+<p><em>Fokuspunkter:</em></p>
+<ul>
+<li>Forskellen på <strong>Counter</strong>, <strong>UpDownCounter</strong>, <strong>Histogram</strong> og <strong>Gauge</strong>, og hvornår hver type passer (fx antal requests, kølængde, varighed).</li>
+<li>Hvad er en <strong>observable</strong> variant, og hvornår måles værdien?</li>
+<li>Hvordan oprettes en <code>Meter</code>, og hvordan knyttes <strong>attributter</strong> (tags) til en måling?</li>
+<li>Hvorfor er <strong>kardinalitet</strong> vigtig, når man vælger attributter?</li>
+</ul>
+<p><strong>[<a href="http://opentelemetry.io">opentelemetry.io</a>] <a href="https://opentelemetry.io/docs/languages/dotnet/metrics/getting-started-prometheus-grafana/">Export to Prometheus and Grafana</a>&nbsp;</strong><br>Binder trådene sammen: En .NET-applikation med en egen måling, der ender i Prometheus og kan forespørges og vises i Grafana. Eksemplet sender metrikker via OTLP til Prometheus, mens opsætningen i dagens øvelser kan bruge et scraping-endpoint, som beskrevet i Prometheus-videoerne.</p>
+<p><em>Fokuspunkter:</em></p>
+<ul>
+<li>Hvordan konfigureres en <code>MeterProvider</code> med en exporter til Prometheus, og hvad styrer eksportintervallet?</li>
+<li>Hvordan tilføjes Prometheus som datakilde i Grafana?</li>
+<li>Hvordan ser en måling ud i Prometheus (fx <code>..._total</code> for en counter), og hvad er forskellen på at forespørge selve værdien og på <code>rate(...[5m])</code>?</li>
+<li>Hvordan bliver attributter på en måling til dimensioner, man kan filtrere på?</li>
+</ul>
+<p><em>Forbered et svar på:</em> Beskriv vejen for en enkelt måling: Fra den bliver registreret i koden, til den kan ses i et Grafana-dashboard. Hvilke komponenter er involveret, og hvem henter data fra hvem? Vi skal arbejde med emnet i en øvelse i undervisningen.</p>
+<hr>
+<h2 id="nøglebegreber-i-skal-kunne-forklare">Nøglebegreber I skal kunne forklare</h2>
+<table>
+<thead>
+<tr>
+<th>Begreb</th>
+<th>Kilde</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Performancetest</td>
+<td>Abbott &amp; Fisher kap. 17</td>
+</tr>
+<tr>
+<td>Stresstest (positiv og negativ)</td>
+<td>Abbott &amp; Fisher kap. 17</td>
+</tr>
+<tr>
+<td>Load testing og SLA</td>
+<td>Abbott &amp; Fisher kap. 17</td>
+</tr>
+<tr>
+<td>80/20-reglen (Pareto) og testtyper (endurance, most used, most visible, komponent)</td>
+<td>Abbott &amp; Fisher kap. 17</td>
+</tr>
+<tr>
+<td>Trinnene i en stresstest (formål, nøgleservices, belastning, monitorer, analyse)</td>
+<td>Abbott &amp; Fisher kap. 17</td>
+</tr>
+<tr>
+<td>Headroom, change control og risikostyring</td>
+<td>Abbott &amp; Fisher kap. 17</td>
+</tr>
+<tr>
+<td>Trinnene i en performancetest (succeskriterier, miljø, udførelse, analyse, rapportering, gentagelse)</td>
+<td>Abbott &amp; Fisher kap. 17</td>
+</tr>
+<tr>
+<td>Observability (metrikker, traces, logs)</td>
+<td><a href="http://opentelemetry.io">opentelemetry.io</a> (What is OpenTelemetry?, Concepts)</td>
+</tr>
+<tr>
+<td>Instrumentering</td>
+<td><a href="http://opentelemetry.io">opentelemetry.io</a> (Concepts), <a href="http://opentelemetry.io">opentelemetry.io</a> (.NET metrics)</td>
+</tr>
+<tr>
+<td>API, SDK og exporter</td>
+<td><a href="http://opentelemetry.io">opentelemetry.io</a> (Concepts)</td>
+</tr>
+<tr>
+<td>Scraping (pull-model) og tidsserie</td>
+<td>TechWorld with Nana (Prometheus Architecture)</td>
+</tr>
+<tr>
+<td>Prometheus Operator og Helm-baseret opsætning</td>
+<td>TechWorld with Nana (Prometheus on Kubernetes)</td>
+</tr>
+<tr>
+<td><code>AddOpenTelemetry()</code>, <code>WithMetrics()</code> og <a href="http://ASP.NET">ASP.NET</a> Core-instrumentering</td>
+<td><a href="http://opentelemetry.io">opentelemetry.io</a> (Getting started with metrics - <a href="http://ASP.NET">ASP.NET</a> Core)</td>
+</tr>
+<tr>
+<td>Exporter (konsol vs. Prometheus)</td>
+<td><a href="http://opentelemetry.io">opentelemetry.io</a> (Getting started with metrics - <a href="http://ASP.NET">ASP.NET</a> Core, Export to Prometheus and Grafana)</td>
+</tr>
+<tr>
+<td>Counter, UpDownCounter, Histogram og Gauge</td>
+<td><a href="http://opentelemetry.io">opentelemetry.io</a> (Metric instruments)</td>
+</tr>
+<tr>
+<td>Meter og attributter (tags), kardinalitet</td>
+<td><a href="http://opentelemetry.io">opentelemetry.io</a> (Metric instruments)</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="refleksionsspørgsmål-til-forberedelse"><span style="color: #0e68b3;"><strong>Refleksionsspørgsmål til forberedelse</strong></span></h2>
+<p>Kom gerne med tanker om følgende til lektionen – vi tager udgangspunkt i dem i diskussionen:</p>
+<ol>
+<li>Hvad er forskellen på en performancetest og en stresstest, og hvornår har man brug for hver af dem?</li>
+<li>Hvorfor er det vigtigt, at testmiljøet ligner produktionsmiljøet? Hvad kan I gøre, hvis det ikke kan lade sig gøre fuldt ud?</li>
+<li>Hvilke metrikker ville være mest sigende for jeres søgemaskine, og hvordan ville I bruge resultaterne til at forbedre ydeevne og stabilitet?</li>
+<li>Hvad vinder man ved at bruge OpenTelemetry som standard til instrumentering frem for et værktøjsspecifikt bibliotek?</li>
+<li>Hvorfor kan man ikke nøjes med at stresstest som eneste sikkerhedsnet, og hvilke andre “aflastningsventiler” kunne et system have?</li>
+<li>Hvilken rollefordeling er der mellem OpenTelemetry, Prometheus og Grafana, og hvad ville mangle, hvis I fjernede én af dem?</li>
+</ol>
+<hr>
+<p><em>Samlet forberedelsestid: ca. 3½ time. Hvis tiden er knap, så prioriter Abbott &amp; Fisher kap. 17 samt videoen om Prometheus-arkitektur og getting started-guiden til <a href="http://ASP.NET">ASP.NET</a> Core og siden om metric instruments. Det er kernen i dagens stof.</em></p>
+<hr>
+<h2 id="bibliografi"><span style="color: #0e68b3;"><strong>Bibliografi</strong></span></h2>
+<p><strong>Primær litteratur:</strong></p>
+<ul>
+<li>[Abbott&amp;Fisher2015] Abbott, Martin L. &amp; Fisher, Michael T. <em>The Art of Scalability</em>, Kapitel 17 – <em>Performance and Stress Testing</em> (bogkapitel, s. 273–290, tabeller på s. 280 og s. 285–286)</li>
+<li>[<a href="http://opentelemetry.io">opentelemetry.io</a>] <a href="https://opentelemetry.io/docs/what-is-opentelemetry/">What is OpenTelemetry?</a></li>
+<li>[<a href="http://opentelemetry.io">opentelemetry.io</a>] <a href="https://opentelemetry.io/docs/concepts/">OpenTelemetry Concepts</a></li>
+<li>[TechWorld with Nana] <a href="https://www.youtube.com/watch?v=h4Sl21AKiDg">How Prometheus Monitoring works | Prometheus Architecture explained</a></li>
+<li>[TechWorld with Nana] <a href="https://www.youtube.com/watch?v=QoDqxm7ybLc">Setup Prometheus Monitoring on Kubernetes using Helm and Prometheus Operator | Part 1</a></li>
+<li>[<a href="http://opentelemetry.io">opentelemetry.io</a>] <a href="https://opentelemetry.io/docs/languages/dotnet/metrics/">OpenTelemetry .NET metrics</a></li>
+<li>[<a href="http://opentelemetry.io">opentelemetry.io</a>] <a href="https://opentelemetry.io/docs/languages/dotnet/metrics/getting-started-aspnetcore/">Getting started with metrics - ASP.NET Core</a></li>
+<li>[<a href="http://opentelemetry.io">opentelemetry.io</a>] <a href="https://opentelemetry.io/docs/languages/dotnet/metrics/instruments/">Metric instruments</a></li>
+<li>[<a href="http://opentelemetry.io">opentelemetry.io</a>] <a href="https://opentelemetry.io/docs/languages/dotnet/metrics/getting-started-prometheus-grafana/">Export to Prometheus and Grafana</a></li>
+</ul>
+<p><strong>Supplerende litteratur:</strong></p>
+<ul>
+<li>[<a href="http://Spacelift.io">Spacelift.io</a>] <a href="https://spacelift.io/blog/kubernetes-best-practices">17 Kubernetes Best Practices Every Developer Should Know</a></li>
+<li>[Swami] <a href="https://medium.com/@thepratikswami/how-to-add-custom-buckets-in-histogram-metrics-2c46675e6c32">How to add custom buckets in histogram metrics?</a></li>
+<li>[Microsoft Learn] <a href="https://learn.microsoft.com/en-us/dotnet/api/system.diagnostics.metrics.histogram-1?view=net-8.0">Histogram</a></li>
+<li>[OpenTelemetry] <a href="https://opentelemetry.io/docs/languages/net/resources/">Resources</a></li>
+<li>[Microsoft Learn] <a href="https://learn.microsoft.com/en-us/dotnet/core/diagnostics/observability-prgrja-example">Example: Use OpenTelemetry with Prometheus, Grafana, and Jaeger</a></li>
+</ul><script src="https://instructure-uploads-eu.s3.eu-west-1.amazonaws.com/account_109130000000000001/attachments/668127/Loree-2.0.js"></script>
+</body></html>

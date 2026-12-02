@@ -1,0 +1,245 @@
+<!doctype html><html><head><meta charset='utf-8'><title>Modul 8 - Agenda</title></head><body><h1>Modul 8 - Agenda</h1>
+<link rel="stylesheet" href="https://instructure-uploads-eu.s3.eu-west-1.amazonaws.com/account_109130000000000001/attachments/668126/Loree-2.0-canvas%20%25281%2529.css"><h2><strong>Tema: Deployment principper</strong></h2>
+<hr>
+<h2 id="dagens-emner"><strong><span style="color: #0e68b3;">Dagens emner</span></strong></h2>
+<ul>
+<li>Build vs. Buy – fokus på kernekompetencer</li>
+<li>Barrierebetingelser &amp; Rollback (inkl. Design to be Disabled)</li>
+<li>Monitorering af applikationer (Design to be Monitored)</li>
+<li>Helm – pakkestyring i Kubernetes</li>
+</ul>
+<hr>
+<h2 id="læsevejledning-til-forberedelsen"><span style="color: #0e68b3;"><strong>Læsevejledning til forberedelsen</strong></span></h2>
+<p><strong>Formål med dagens lektion:</strong> I skal forstå de principper, der gør det muligt at udrulle nye versioner sikkert: at vælge, hvad man selv skal bygge og vedligeholde, og hvad man hellere vil købe, at kunne komme hurtigt tilbage til en stabil tilstand, når en release fejler – enten ved et rollback eller ved at deaktivere en enkelt funktion – og at designe systemet, så man opdager problemerne, før kunderne gør. Det centrale spørgsmål I skal kunne besvare efter forberedelsen er: <em>“Hvordan udruller vi nye versioner med lav risiko – og hvad skal være designet ind i systemet fra starten, for at vi hurtigt kan opdage en fejl og komme tilbage til en stabil tilstand?”</em></p>
+<p>Litteraturen dækker fire sammenhængende emner. Nedenfor er en anbefalet rækkefølge, cirka tidsforbrug og fokuspunkter for hver kilde, samt spørgsmål I bør kunne svare på inden lektionen.</p>
+<hr>
+<h3 id="1-build-vs-buy–fokus-på-kernekompetencer-ca-30-min"><span style="color: #0e68b3;"><strong>1. Build vs. Buy – fokus på kernekompetencer</strong></span></h3>
+<p><strong>[Abbott&amp;Fisher2015] Kapitel 15 – Focus on Core Competencies: Build Versus Buy (10 sider)</strong><br>Start her. Abbott &amp; Fisher argumenterer for, at I skal bygge det, der giver jer en varig konkurrencefordel, og købe resten. Hver komponent, I selv bygger, skal vedligeholdes i årevis og binder udviklere, som kunne have arbejdet på kerneproduktet. Kapitlet slutter med en tjekliste med fire spørgsmål, som I skal kunne bruge. Princippet gælder også for udrulning: man bygger sjældent selv de værktøjer og pakker, der skal til for at udrulle og drive et system, men bruger færdige løsninger, fx Helm Charts til Loki og Grafana (se emne 4).</p>
+<p><em>Fokuspunkter:</em></p>
+<ul>
+<li>Hvorfor har beslutningen om at bygge eller købe <strong>langsigtede konsekvenser for skalerbarheden</strong>? Tænk på vedligeholdelse, og på at udviklere, der passer egne komponenter, ikke arbejder på det, der differentierer jer.</li>
+<li>Forskellen på en <strong>omkostningsfokuseret</strong> og en <strong>strategifokuseret</strong> tilgang, og hvorfor forfatterne anbefaler at kombinere de to.</li>
+<li>Hvad er <strong>“Not Built Here”-fænomenet</strong>, og hvorfor er det særligt skadeligt, når det rammer kritisk infrastruktur?</li>
+<li>Hvorfor skriver forfatterne, at organisationer har en <strong>indbygget tendens til at ville bygge selv</strong>, og hvordan beskytter man sig mod den?</li>
+<li><strong>Tjeklisten med fire spørgsmål:</strong> (1) Skaber komponenten en varig strategisk konkurrencefordel? (2) Er vi de bedste ejere af komponenten? (3) Hvordan ser konkurrencen ud for komponenten, og hvor hurtigt indhenter den os? (4) Kan vi bygge den omkostningseffektivt, inklusive vedligeholdelse og <strong>alternativomkostninger</strong>?</li>
+</ul>
+<p><em>Forbered et svar på:</em> Vælg en komponent i et system, I kender (fx logging, betaling, søgning eller en database). Hvordan klarer den sig gennem de fire spørgsmål? Skal den bygges eller købes? Vi skal arbejde med emnet i en øvelse i undervisningen.</p>
+<hr>
+<h3 id="2-barrierebetingelser–rollback–inkl-design-to-be-disabled-ca-95-min"><strong><span style="color: #0e68b3;">2. Barrierebetingelser &amp; Rollback – inkl. Design to be Disabled</span></strong></h3>
+<p><strong>[Abbott&amp;Fisher2015] Kapitel 18 – Barrier Conditions and Rollback (11 sider)</strong><br>Dagens kernetekst om sikker udrulning. Læs eller skim indledningen og afsnittet om <strong>Barrier Conditions</strong>. Læs grundigt afsnittene <strong>Rollback Capabilities</strong> og <strong>Markdown Functionality: Design to Be Disabled</strong>.</p>
+<p><em>Fokuspunkter:</em></p>
+<ul>
+<li>Hvad er <strong>barrierebetingelser</strong>, altså kontrolpunkter i udviklingslivscyklussen som fx arkitektur-reviews (ARB), kode-reviews, performancetest og unit tests før release? Hvorfor er de ikke i modstrid med Agile?</li>
+<li>Hvorfor er <strong>cowboy coding</strong> (udvikling uden processer, planer eller målinger) noget andet end Agile, og hvorfor er det skadeligt for skalerbarhed?</li>
+<li>Hvorfor skal man kunne lave <strong>rollback</strong>, selvom man har gode barrierebetingelser? Forfatterne sammenligner det med en forsikring.</li>
+<li>Hvad bestemmer længden af <strong>rollback-vinduet</strong>? Hvorfor kræver nye funktioner ofte et længere vindue end ændringer af eksisterende funktionalitet?</li>
+<li>Hvorfor er <strong>inkompatible databaseskemaer</strong> den mest almindelige forhindring for rollback, og hvordan kan man komme uden om den, fx ved gradvist at udvide skemaet og vente med at fjerne gamle tabeller og kolonner?</li>
+<li>Hvad koster en rollback-strategi, og hvorfor er det netop de store, komplekse releases, der har mest brug for den?</li>
+<li><strong>Markdown-funktionalitet / Design to be Disabled:</strong> Hvorfor er det ofte hurtigere at slå én funktion fra end at rulle hele releasen tilbage? Hvad betyder det, at de øvrige nye funktioner kan blive kørende?</li>
+</ul>
+<p><strong>[<a href="http://kubernetes.io">kubernetes.io</a>] <a href="https://kubernetes.io/docs/concepts/workloads/">Workloads</a> – samt <a href="https://kubernetes.io/docs/concepts/workloads/controllers/deployment/">Deployment</a> og <a href="https://kubernetes.io/docs/concepts/workloads/controllers/replicaset/">ReplicaSet</a></strong><br>Nu går vi fra principperne til praksis i Kubernetes. Læs oversigten over workloads, og undersøg derefter begreberne Deployment og ReplicaSet. De er afgørende for at forstå, hvordan en udrulning og et rollback foregår i Kubernetes. Deployment-siden er lang, så fokuser på afsnittene om at oprette, opdatere og rulle et Deployment tilbage.</p>
+<blockquote>
+<p><strong>Bemærk:</strong> Et Kubernetes-<strong>Deployment</strong> er et konkret objekt, der styrer jeres Pods. Det er ikke det samme som dagens tema, udrulning (deployment) som proces.</p>
+</blockquote>
+<p><em>Fokuspunkter:</em></p>
+<ul>
+<li>Hvad er en <strong>workload</strong>? Hvorfor arbejder man med workload-ressourcer (fx Deployment), som styrer jeres Pods, i stedet for at oprette Pods direkte?</li>
+<li>Et <strong>Deployment</strong> beskriver en <em>ønsket tilstand</em>, og Kubernetes sørger løbende for, at den faktiske tilstand svarer til den. Hvad betyder det, at det er <strong>deklarativt</strong>?</li>
+<li>Et <strong>ReplicaSet</strong> sørger for, at et bestemt antal identiske Pods kører. Hvorfor anbefales det at lade et Deployment styre ReplicaSets frem for at oprette dem selv?</li>
+<li>Når et Deployment opdateres, oprettes et nyt ReplicaSet, og det gamle bevares som en <strong>revision</strong>. Hvordan gør det rollback muligt med <code>kubectl rollout history</code> og <code>kubectl rollout undo</code>?</li>
+</ul>
+<p><strong>[<a href="http://kubernetes.io">kubernetes.io</a>] <a href="https://kubernetes.io/docs/tutorials/kubernetes-basics/scale/scale-intro/">Running Multiple Instances of Your App</a></strong><br>En kort tutorial, der viser, hvordan et Deployment skaleres til flere instanser. Den gør sammenhængen mellem Deployment, ReplicaSet og Pods konkret.</p>
+<p><em>Fokuspunkter:</em></p>
+<ul>
+<li>Hvordan <strong>skalerer</strong> man et Deployment ved at ændre antallet af <strong>replicas</strong> (<code>kubectl scale</code>)? Hvad viser kolonnerne <em>DESIRED</em> og <em>CURRENT</em>, når I kører <code>kubectl get rs</code>?</li>
+<li>Hvordan <strong>load-balancer</strong> en Service trafikken mellem alle de Pods, der kører, og hvorfor sender den kun trafik til Pods, der er tilgængelige?</li>
+</ul>
+<p><strong>[<a href="http://kubernetes.io">kubernetes.io</a>] <a href="https://kubernetes.io/docs/tutorials/kubernetes-basics/update/update-intro/">Kubernetes: Performing a Rolling Update</a></strong><br>Gennemgå, hvordan en ny version rulles ud gradvist, og hvordan den rulles tilbage igen.</p>
+<p><em>Fokuspunkter:</em></p>
+<ul>
+<li>Hvordan gør en <strong>rolling update</strong> det muligt at opdatere uden nedetid? Gamle Pods erstattes gradvist af nye, og Servicen sender kun trafik til de Pods, der er klar.</li>
+<li>Hvad styrer indstillingerne for, hvor mange Pods der højst må være <em>utilgængelige</em>, og hvor mange <em>ekstra</em> Pods der må oprettes under opdateringen?</li>
+<li>Opdateringer er <strong>versionerede</strong>. Hvordan følger man en udrulning med <code>kubectl rollout status</code>, og hvordan går man tilbage til seneste stabile version med <code>kubectl rollout undo</code>?</li>
+</ul>
+<p><strong>[groundcover] <a href="https://www.groundcover.com/blog/kubernetes-configmap">Kubernetes ConfigMaps: Examples, Benefits &amp; How to Use Them</a></strong><br>Design to be Disabled kræver, at man kan ændre en applikations opførsel uden at bygge og udrulle et nyt image. I Kubernetes er ConfigMaps det oplagte sted at lægge den slags konfiguration.</p>
+<p><em>Fokuspunkter:</em></p>
+<ul>
+<li>Hvad er et <strong>ConfigMap</strong>, og hvorfor er det en fordel at holde konfiguration adskilt fra container-imaget, så samme image kan køre i forskellige miljøer?</li>
+<li>De tre måder, en container kan bruge et ConfigMap på: som <strong>miljøvariabler</strong>, som <strong>monterede filer (volumes)</strong> eller som <strong>kommando-argumenter</strong>.</li>
+<li>Hvorfor opdateres værdier fra et ConfigMap, der er monteret som volume, automatisk, mens miljøvariabler typisk kræver, at Pod’en genstartes? Hvad betyder det for, hvor hurtigt man kan slå en funktion fra?</li>
+<li>Forskellen på <strong>ConfigMap</strong> og <strong>Secret</strong>, og hvad et <strong>immutable</strong> ConfigMap er.</li>
+</ul>
+<p><em>Valgfrit, for de nysgerrige:</em></p>
+<ul>
+<li>[Microsoft] <a href="https://learn.microsoft.com/en-us/azure/azure-app-configuration/feature-management-dotnet-reference?pivots=stable-version">.NET Feature Management</a> viser, hvordan Design to be Disabled kan implementeres med feature flags i en .NET-applikation.</li>
+<li>[daily.dev] <a href="https://daily.dev/blog/microservices-rollback-ensuring-data-consistency">Microservices Rollback: Ensuring Data Consistency</a> og [TheNewStack] <a href="https://thenewstack.io/5-deployment-strategies-the-pros-and-cons/">5 Deployment Strategies: The Pros and Cons</a> går dybere i rollback og forskellige udrulningsstrategier.</li>
+</ul>
+<p><em>Forbered et svar på:</em> Kubernetes kan rulle jeres Pods tilbage til en tidligere revision med én kommando. Hvorfor er det ifølge Abbott &amp; Fisher ikke nødvendigvis nok til et sikkert rollback? Hvordan kan Kubernetes ConfigMaps bruges i feature management, så en funktion kan slås fra uden et rollback? Vi skal arbejde med emnet i en øvelse i undervisningen.</p>
+<hr>
+<h3 id="3-monitorering-af-applikationer–design-to-be-monitored-ca-35-min"><span style="color: #0e68b3;"><strong>3. Monitorering af applikationer – Design to be Monitored</strong></span></h3>
+<p><strong>[Abbott&amp;Fisher2015] Kapitel 31 – Monitoring Applications (12 sider)</strong><br>Hvis man ikke kan se, at en release er gået galt, hjælper det ikke at kunne rulle den tilbage. Abbott &amp; Fisher argumenterer for, at overvågning skal designes ind i produktet fra starten og ikke tilføjes bagefter. Vi skal også arbejde med monitorering i Kubernetes i undervisningen og genbruger her gamle kendinge: <strong>NLog, Loki og Grafana</strong>. Tag gerne et tilbagekig på jeres tidligere arbejde med dem.</p>
+<p><em>Fokuspunkter:</em></p>
+<ul>
+<li>Hvorfor er spørgsmålet <em>“Hvilke fejl i vores proces gjorde, at vi kunne lancere uden passende overvågning?”</em> mere nyttigt end <em>“Hvorfor opdagede vi det ikke tidligere?”</em></li>
+<li>Hvad betyder det at <strong>designe til at blive overvåget</strong>, fx ved at bygge måling af nøgletal (KPI’er) som svartider og fejlrater ind i systemet fra starten?</li>
+<li>Den <strong>evolutionære overvågningsramme</strong> med tre trin: <em>“Er der en hændelse?”</em> → <em>“Hvor er problemet?”</em> → <em>“Hvad er problemet?”</em> Hvorfor skal man starte med at opdage hændelser?</li>
+<li>Hvordan kan <strong>brugeroplevelses- og forretningsmålinger</strong> (fx omsætning, forladte indkøbskurve og svartider) afsløre en hændelse? Hvordan kan <strong>statistisk proceskontrol</strong> automatisere alarmerne?</li>
+<li>Hvorfor er <strong>statiske tærskelværdier</strong> ofte et dårligt valg i <strong>systemovervågning</strong>, og hvad anbefaler forfatterne i stedet?</li>
+<li>Hvorfor kræver <strong>applikationsovervågning</strong> ofte specialudviklet overvågningskode i applikationen, fx ved fejlhåndtering og kald til andre ressourcer?</li>
+<li>Hvorfor skal man <strong>ikke overvåge alt</strong>? Hvad siger forfatterne om få nøgle-monitorer (3–10) og om at begrænse, hvor længe detaljerede data som logs gemmes?</li>
+</ul>
+<p><em>Forbered et svar på:</em> Forestil jer, at I lige har udrullet en ny funktion. Hvilke 3–5 målinger ville fortælle jer, om der er en hændelse? Hvilke data skal I bruge for at finde ud af, <em>hvor</em> og <em>hvad</em> problemet er?</p>
+<hr>
+<h3 id="4-helm–pakkestyring-i-kubernetes-ca-10-min"><span style="color: #0e68b3;"><strong>4. Helm – pakkestyring i Kubernetes</strong></span></h3>
+<p><strong>[<a href="http://devtron.ai">devtron.ai</a>] <a href="https://devtron.ai/blog/introduction-to-helm/">Introduction to Helm</a></strong><br>Når en løsning består af mange Kubernetes-ressourcer, fx en hel monitoreringsstak med Loki og Grafana, bliver det tungt at vedligeholde alle YAML-filerne. Helm samler dem i én pakke, som kan installeres, opgraderes og rulles tilbage som en helhed. Vi skal arbejde med emnet i en øvelse i undervisningen.</p>
+<p><em>Fokuspunkter:</em></p>
+<ul>
+<li>Hvad er <strong>Helm</strong>, og hvad er et <strong>Helm Chart</strong>? Hvilket problem løser det at pakke alle de Kubernetes-ressourcer, en applikation skal bruge, i én pakke?</li>
+<li>Hvordan er et Helm Chart bygget op? Se på <strong><code>Chart.yaml</code></strong> (metadata), <strong><code>values.yaml</code></strong> (konfigurationsværdier, der kan tilpasses hvert miljø) og mappen <strong><code>templates/</code></strong> (skabeloner til fx Deployments, Services og ConfigMaps).</li>
+<li>Hvad er et <strong>chart repository</strong> (fx ArtifactHub), og hvorfor er det en fordel at kunne genbruge færdige charts til almindelige applikationer?</li>
+<li>Hvordan understøtter Helm <strong>opgradering og rollback</strong> af en hel applikation, og hvordan hænger det sammen med emne 2?</li>
+</ul>
+<p><em>Valgfrit:</em></p>
+<ul>
+<li>[<a href="http://helm.sh">helm.sh</a>] <a href="https://helm.sh/docs/intro/quickstart/">Quickstart Guide</a> er Helms egen introduktion til værktøjet: installation, tilføjelse af et chart repository og installation af et chart.</li>
+</ul>
+<p><em>Forbered et svar på:</em> Hvad er fordelen ved at installere en monitoreringsløsning som Loki + Grafana med et færdigt Helm Chart frem for at skrive alle Kubernetes-manifesterne selv? Hvordan hænger det sammen med princippet fra emne 1?</p>
+<hr>
+<h3 id="nøglebegreber-i-skal-kunne-forklare"><span style="color: #0e68b3;"><strong>Nøglebegreber I skal kunne forklare</strong></span></h3>
+<table>
+<thead>
+<tr>
+<th>Begreb</th>
+<th>Kilde</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Build vs. buy / fokus på kernekompetencer</td>
+<td>Abbott &amp; Fisher kap. 15</td>
+</tr>
+<tr>
+<td>Tjeklisten med fire spørgsmål</td>
+<td>Abbott &amp; Fisher kap. 15</td>
+</tr>
+<tr>
+<td>“Not Built Here”-fænomenet</td>
+<td>Abbott &amp; Fisher kap. 15</td>
+</tr>
+<tr>
+<td>Alternativomkostning (opportunity cost)</td>
+<td>Abbott &amp; Fisher kap. 15</td>
+</tr>
+<tr>
+<td>Barrierebetingelser (barrier conditions)</td>
+<td>Abbott &amp; Fisher kap. 18</td>
+</tr>
+<tr>
+<td>Architecture Review Board (ARB)</td>
+<td>Abbott &amp; Fisher kap. 18</td>
+</tr>
+<tr>
+<td>Cowboy coding</td>
+<td>Abbott &amp; Fisher kap. 18</td>
+</tr>
+<tr>
+<td>Rollback og rollback-vindue</td>
+<td>Abbott &amp; Fisher kap. 18</td>
+</tr>
+<tr>
+<td>Markdown-funktionalitet / Design to be Disabled</td>
+<td>Abbott &amp; Fisher kap. 18</td>
+</tr>
+<tr>
+<td>Workload</td>
+<td><a href="http://kubernetes.io">kubernetes.io</a> (Workloads)</td>
+</tr>
+<tr>
+<td>Deployment og ReplicaSet</td>
+<td><a href="http://kubernetes.io">kubernetes.io</a> (Deployment, ReplicaSet)</td>
+</tr>
+<tr>
+<td>Replicas og skalering af et Deployment</td>
+<td><a href="http://kubernetes.io">kubernetes.io</a> (Running Multiple Instances)</td>
+</tr>
+<tr>
+<td>Rolling update</td>
+<td><a href="http://kubernetes.io">kubernetes.io</a> (Rolling Update), <a href="http://kubernetes.io">kubernetes.io</a> (Deployment)</td>
+</tr>
+<tr>
+<td>Revision og <code>kubectl rollout undo</code></td>
+<td><a href="http://kubernetes.io">kubernetes.io</a> (Deployment), <a href="http://kubernetes.io">kubernetes.io</a> (Rolling Update)</td>
+</tr>
+<tr>
+<td>ConfigMap (vs. Secret)</td>
+<td>groundcover</td>
+</tr>
+<tr>
+<td>Design to be Monitored</td>
+<td>Abbott &amp; Fisher kap. 31</td>
+</tr>
+<tr>
+<td>“Er der en hændelse? / Hvor er problemet? / Hvad er problemet?”</td>
+<td>Abbott &amp; Fisher kap. 31</td>
+</tr>
+<tr>
+<td>Bruger-, system- og applikationsovervågning</td>
+<td>Abbott &amp; Fisher kap. 31</td>
+</tr>
+<tr>
+<td>Statistisk proceskontrol</td>
+<td>Abbott &amp; Fisher kap. 31</td>
+</tr>
+<tr>
+<td>Helm og Helm Chart</td>
+<td><a href="http://devtron.ai">devtron.ai</a></td>
+</tr>
+<tr>
+<td><code>Chart.yaml</code>, <code>values.yaml</code> og <code>templates/</code></td>
+<td><a href="http://devtron.ai">devtron.ai</a></td>
+</tr>
+<tr>
+<td>Chart repository</td>
+<td><a href="http://devtron.ai">devtron.ai</a></td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h3 id="refleksionsspørgsmål-til-forberedelse"><span style="color: #0e68b3;"><strong>Refleksionsspørgsmål til forberedelse</strong></span></h3>
+<p>Kom gerne med tanker om følgende til lektionen – vi tager udgangspunkt i dem i diskussionen:</p>
+<ol>
+<li>Hvad kan de langsigtede konsekvenser for skalerbarheden være, når en virksomhed vælger at bygge en komponent selv frem for at købe den?</li>
+<li>Hvorfor kan en rent omkostningsfokuseret tilgang føre til forkerte beslutninger om at bygge eller købe, og hvordan kan en virksomhed mindske den risiko?</li>
+<li>Hvordan kan “Not Built Here”-mentaliteten skade en virksomheds skalerbarhed og aktionærværdi?</li>
+<li>Hvordan fungerer barrierebetingelser som standarder i udviklingslivscyklussen, så produktet stemmer overens med sin vision og sine mål? Kan I give eksempler på sådanne betingelser?</li>
+<li>Hvordan kan barrierebetingelser indgå i Agile-metoder uden at bryde med Agile-principperne? Hvorfor er de vigtige for skalerbarhed og kvalitet?</li>
+<li>Hvorfor er cowboy coding skadeligt for skalerbarheden, og hvordan adskiller det sig fra Agile-metoder, der bruger barrierebetingelser?</li>
+<li>Hvad er formålet med at designe et system til at blive overvåget, og hvordan adskiller det sig fra at tilføje overvågning bagefter?</li>
+<li>Forklar de tre trin i den evolutionære overvågningsramme: “Er der en hændelse?”, “Hvor er problemet?” og “Hvad er problemet?”. Hvorfor er det vigtigt at følge trinnene i den rækkefølge?</li>
+<li>En ny release begynder at give problemer i produktion. Hvordan spiller overvågning, rollback og muligheden for at slå en funktion fra sammen? Hvilken af de to sidste ville I vælge, og hvad afhænger det af?</li>
+</ol>
+<hr>
+<p><em>Samlet forberedelsestid: ca. 2 timer 50 min (+ valgfri læsning). Hvis tiden er knap, så prioriter Abbott &amp; Fisher kap. 18 og kap. 31 og Kubernetes-artiklen om rolling updates. Det er kernen i dagens stof.</em></p>
+<hr>
+<h3 id="bibliografi"><span style="color: #0e68b3;"><strong>Bibliografi</strong></span></h3>
+<p><strong>Primær litteratur:</strong></p>
+<ul>
+<li>[Abbott&amp;Fisher2015] Abbott, Martin L. &amp; Fisher, Michael T. <em>The Art of Scalability</em>, Kapitel 15 – <em>Focus on Core Competencies: Build Versus Buy</em> (bogkapitel, 10 sider)</li>
+<li>[Abbott&amp;Fisher2015] Abbott, Martin L. &amp; Fisher, Michael T. <em>The Art of Scalability</em>, Kapitel 18 – <em>Barrier Conditions and Rollback</em> (bogkapitel, 11 sider)</li>
+<li>[Abbott&amp;Fisher2015] Abbott, Martin L. &amp; Fisher, Michael T. <em>The Art of Scalability</em>, Kapitel 31 – <em>Monitoring Applications</em> (bogkapitel, 12 sider)</li>
+<li>[<a href="http://kubernetes.io">kubernetes.io</a>] <a href="https://kubernetes.io/docs/concepts/workloads/">Workloads</a></li>
+<li>[<a href="http://kubernetes.io">kubernetes.io</a>] <a href="https://kubernetes.io/docs/concepts/workloads/controllers/deployment/">Deployments</a></li>
+<li>[<a href="http://kubernetes.io">kubernetes.io</a>] <a href="https://kubernetes.io/docs/concepts/workloads/controllers/replicaset/">ReplicaSet</a></li>
+<li>[<a href="http://kubernetes.io">kubernetes.io</a>] <a href="https://kubernetes.io/docs/tutorials/kubernetes-basics/scale/scale-intro/">Running Multiple Instances of Your App</a></li>
+<li>[<a href="http://kubernetes.io">kubernetes.io</a>] <a href="https://kubernetes.io/docs/tutorials/kubernetes-basics/update/update-intro/">Kubernetes: Performing a Rolling Update</a></li>
+<li>[groundcover] <a href="https://www.groundcover.com/blog/kubernetes-configmap">Kubernetes ConfigMaps: Examples, Benefits &amp; How to Use Them</a></li>
+<li>[<a href="http://devtron.ai">devtron.ai</a>] <a href="https://devtron.ai/blog/introduction-to-helm/">Introduction to Helm</a></li>
+</ul>
+<p><strong>Supplerende litteratur:</strong></p>
+<ul>
+<li>[<a href="http://helm.sh">helm.sh</a>] <a href="https://helm.sh/docs/intro/quickstart/">Quickstart Guide</a></li>
+<li>[Microsoft] <a href="https://learn.microsoft.com/en-us/azure/azure-app-configuration/feature-management-dotnet-reference?pivots=stable-version">.NET Feature Management</a></li>
+<li>[daily.dev] <a href="https://daily.dev/blog/microservices-rollback-ensuring-data-consistency">Microservices Rollback: Ensuring Data Consistency</a></li>
+<li>[TheNewStack] <a href="https://thenewstack.io/5-deployment-strategies-the-pros-and-cons/">5 Deployment Strategies: The Pros and Cons</a></li>
+</ul><script src="https://instructure-uploads-eu.s3.eu-west-1.amazonaws.com/account_109130000000000001/attachments/668127/Loree-2.0.js"></script>
+</body></html>

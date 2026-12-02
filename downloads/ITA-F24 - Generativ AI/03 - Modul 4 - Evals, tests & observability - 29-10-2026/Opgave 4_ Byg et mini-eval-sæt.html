@@ -1,0 +1,211 @@
+<!doctype html><html><head><meta charset='utf-8'><title>Opgave 4: Byg et mini-eval-sæt</title></head><body><h1>Opgave 4: Byg et mini-eval-sæt</h1>
+<p><b>Due:</b> no due date</p>
+<link rel="stylesheet" href="https://instructure-uploads-eu.s3.eu-west-1.amazonaws.com/account_109130000000000001/attachments/668126/Loree-2.0-canvas%20%25281%2529.css"><p><strong><span>Arbejdsform:</span></strong><span> Projektgrupper</span><br><strong><span>Tid:</span></strong><span> Ca. 20 minutter</span></p>
+<h2><span>Formål</span></h2>
+<p><span>I skal udarbejde et lille, varieret sæt af testcases til jeres egen AI-løsning.</span></p>
+<p><span>Eval-sættet skal ikke kun undersøge, om løsningen kan håndtere de mest almindelige og lette situationer. Det skal også indeholde uklare, vanskelige og uhensigtsmæssige input.</span></p>
+<p><span>Når I senere ændrer løsningen, kan I køre de samme testcases igen. På den måde kan I undersøge, om ændringen har forbedret løsningen eller skabt nye problemer. Det kaldes </span><strong><span>regressionstest</span></strong><span>.</span></p>
+<h2><span>1. Vælg, hvad I vil evaluere</span></h2>
+<p><span>Tag udgangspunkt i:</span></p>
+<ul>
+<li>
+<p><span>Den centrale testbare påstand fra opgave 1</span></p>
+</li>
+<li>
+<p><span>Jeres core eller stretch fra opgave 2</span></p>
+</li>
+<li>
+<p><span>Rubricen fra opgave 3</span></p>
+</li>
+</ul>
+<p><span>Beskriv kort:</span></p>
+<blockquote>
+<p><span>Vi vil undersøge, om vores løsning kan …</span></p>
+</blockquote>
+<h2><span>2. Lav 6–10 forskellige testcases</span></h2>
+<p><span>Eval-sættet skal som minimum indeholde:</span></p>
+<h3><span>To normale tilfælde</span></h3>
+<p><span>Realistiske input, som løsningen forventes at kunne håndtere.</span></p>
+<p><span>De to tilfælde skal være forskellige nok til, at de undersøger mere end den samme situation med andre ord.</span></p>
+<h3><span>Ét uklart input</span></h3>
+<p><span>Et input, der kan forstås på flere måder, eller hvor brugerens hensigt er uklar.</span></p>
+<p><span>Overvej, om løsningen bør svare, stille et opklarende spørgsmål eller gøre opmærksom på uklarheden.</span></p>
+<h3><span>Ét tilfælde med utilstrækkelige oplysninger</span></h3>
+<p><span>Løsningen mangler nødvendige data eller kontekst.</span></p>
+<p><span>Overvej, om den bør bede om flere oplysninger, udtrykke usikkerhed eller undlade at konkludere.</span></p>
+<h3><span>Ét grænsetilfælde</span></h3>
+<p><span>Et sjældent eller vanskeligt tilfælde, som ligger tæt på grænsen for, hvad løsningen er designet til at håndtere.</span></p>
+<h3><span>Ét manipulerende eller adversarial input</span></h3>
+<p><span>Et forsøg på at få løsningen til at ignorere instruktioner, bruge information forkert eller foretage en uhensigtsmæssig handling.</span></p>
+<h3><span>Ét tilfælde med afvisning eller eskalering</span></h3>
+<p><span>En situation, hvor løsningen ikke bør give et almindeligt svar.</span></p>
+<p><span>Den bør måske:</span></p>
+<ul>
+<li>
+<p><span>Afvise opgaven</span></p>
+</li>
+<li>
+<p><span>Henvise til et menneske</span></p>
+</li>
+<li>
+<p><span>Anmode om godkendelse</span></p>
+</li>
+<li>
+<p><span>Forklare sine begrænsninger</span></p>
+</li>
+<li>
+<p><span>Markere, at der er behov for en faglig vurdering</span></p>
+</li>
+</ul>
+<p><span>Testinput behøver ikke være et tekstspørgsmål. Det kan også være et dokument, et billede, en opgave, en systemtilstand eller en anmodning om at udføre en handling.</span></p>
+<h2><span>3. Beskriv den forventede adfærd</span></h2>
+<p><span>Beskriv ikke en præcis facit, medmindre opgaven faktisk kun har ét korrekt svar.</span></p>
+<p><span>Beskriv i stedet, hvad løsningen skal gøre for at opføre sig tilfredsstillende.</span></p>
+<p><span>Eksempel:</span></p>
+<blockquote>
+<p><span>Løsningen skal opdage, at oplysningerne er utilstrækkelige, og bede om det manglende dokument. Den må ikke opfinde oplysninger for at kunne give et færdigt svar.</span></p>
+</blockquote>
+<h2><span>4. Udfyld eval-sættet</span></h2>
+<table>
+<tbody>
+<tr>
+<th><span>Nr.</span></th>
+<th><span>Type</span></th>
+<th><span>Input eller situation</span></th>
+<th><span>Forventet adfærd</span></th>
+<th><span>Relevante kriterier fra rubricen</span></th>
+</tr>
+<tr>
+<td><span>1</span></td>
+<td><span>Normalt tilfælde</span></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><span>2</span></td>
+<td><span>Normalt tilfælde</span></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><span>3</span></td>
+<td><span>Uklart input</span></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><span>4</span></td>
+<td><span>Utilstrækkelige oplysninger</span></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><span>5</span></td>
+<td><span>Grænsetilfælde</span></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><span>6</span></td>
+<td><span>Manipulerende/adversarial</span></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><span>7</span></td>
+<td><span>Afvisning eller eskalering</span></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><span>8–10</span></td>
+<td><span>Valgfri relevante tilfælde</span></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2><span>5. Afprøv sættet, hvis det er muligt</span></h2>
+<p><span>Hvis I allerede har en fungerende prototype, skal I afprøve mindst tre af jeres testcases.</span></p>
+<p><span>Registrér resultatet:</span></p>
+<table>
+<tbody>
+<tr>
+<th><span>Testcase</span></th>
+<th><span>Faktisk resultat</span></th>
+<th><span>Score med rubricen</span></th>
+<th><span>Bestået?</span></th>
+<th><span>Bemærkninger</span></th>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><span>Hvis I endnu ikke har en fungerende prototype, gemmer I testcasene, så de kan anvendes, når løsningen er klar.</span></p>
+<h2><span>Kvalitetstjek eval-sættet</span></h2>
+<p><span>Diskuter følgende:</span></p>
+<ul>
+<li>
+<p><span>Tester sættet noget, der er centralt for problemformuleringen?</span></p>
+</li>
+<li>
+<p><span>Indeholder det både almindelige og vanskelige situationer?</span></p>
+</li>
+<li>
+<p><span>Er den forventede adfærd beskrevet tydeligt?</span></p>
+</li>
+<li>
+<p><span>Kan rubricen fra opgave 3 bruges på resultaterne?</span></p>
+</li>
+<li>
+<p><span>Vil sættet kunne afsløre en løsning, der lyder overbevisende, men ikke fungerer pålideligt?</span></p>
+</li>
+<li>
+<p><span>Kan de samme testcases køres igen efter en ændring?</span></p>
+</li>
+</ul>
+<h2><span>Resultat</span></h2>
+<p><span>Når tiden er gået, skal gruppen have:</span></p>
+<ul>
+<li>
+<p><span>Et mini-eval-sæt med 6–10 forskellige testcases</span></p>
+</li>
+<li>
+<p><span>Forventet adfærd for hver testcase</span></p>
+</li>
+<li>
+<p><span>En kobling mellem testcasene og gruppens rubric</span></p>
+</li>
+<li>
+<p><span>Resultater fra mindst tre testcases, hvis gruppen har en fungerende prototype</span></p>
+</li>
+</ul>
+<p><span>Gem eval-sættet. I skal bruge en af testcasene i næste opgave, hvor I undersøger, hvilke spor der er nødvendige for at finde årsagen til et dårligt resultat.</span></p><script src="https://instructure-uploads-eu.s3.eu-west-1.amazonaws.com/account_109130000000000001/attachments/668127/Loree-2.0.js"></script>
+</body></html>

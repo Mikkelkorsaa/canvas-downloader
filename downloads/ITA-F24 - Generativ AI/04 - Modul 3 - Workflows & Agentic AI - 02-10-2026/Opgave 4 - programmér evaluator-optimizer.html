@@ -1,0 +1,77 @@
+<!doctype html><html><head><meta charset='utf-8'><title>Opgave 4 - programmér evaluator-optimizer</title></head><body><h1>Opgave 4 - programmér evaluator-optimizer</h1>
+<p><b>Due:</b> no due date</p>
+<link rel="stylesheet" href="https://instructure-uploads-eu.s3.eu-west-1.amazonaws.com/account_109130000000000001/attachments/668126/Loree-2.0-canvas%20%25281%2529.css"><p><strong><span>Formål:</span></strong><span> Du skal bygge et workflow, hvor ét modelkald vurderer et resumé, og et andet forbedrer det. Koden skal styre, om workflowet fortsætter eller stopper.</span></p>
+<p><span>Brug resuméet fra opgave 3 som første udkast.</span></p>
+<h3><span>Trin 1 – En evaluatorfunktion</span></h3>
+<p><span>Skriv en funktion, som modtager dokumentteksten og resuméet.</span></p>
+<p><span>Funktionen skal kalde modellen og bede den vurdere:</span></p>
+<ul>
+<li>
+<p><span>Om resuméet gengiver dokumentet korrekt.</span></p>
+</li>
+<li>
+<p><span>Om de væsentlige pointer er med.</span></p>
+</li>
+<li>
+<p><span>Om resuméet indeholder påstande uden belæg.</span></p>
+</li>
+</ul>
+<p><span>Bed om et struktureret svar, eksempelvis JSON med felterne </span><code><span>approved</span></code><span> og </span><code><span>feedback</span></code><span>, så programmet kan bruge vurderingen.</span></p>
+<p><span>Kontrollér selv ordgrænsen på 150 ord i din kode.</span></p>
+<h3><span>Trin 2 – En funktion til revision</span></h3>
+<p><span>Skriv en anden funktion, som modtager:</span></p>
+<ul>
+<li>
+<p><span>Dokumentteksten.</span></p>
+</li>
+<li>
+<p><span>Det aktuelle resumé.</span></p>
+</li>
+<li>
+<p><span>Evaluatorens feedback.</span></p>
+</li>
+</ul>
+<p><span>Funktionen skal kalde modellen og returnere et revideret resumé.</span></p>
+<h3><span>Trin 3 – En løkke med stopbetingelse</span></h3>
+<p><span>Lad programmet:</span></p>
+<ol start="1">
+<li>
+<p><span>Evaluere det aktuelle resumé.</span></p>
+</li>
+<li>
+<p><span>Stoppe, hvis evaluatoren godkender det, og ordgrænsen er overholdt.</span></p>
+</li>
+<li>
+<p><span>Ellers revidere resuméet ud fra feedbacken.</span></p>
+</li>
+<li>
+<p><span>Evaluere den nye version.</span></p>
+</li>
+</ol>
+<p><span>Workflowet må højst gennemføre </span><strong><span>to revisioner</span></strong><span>. Hvis det stadig ikke opfylder kriterierne, skal programmet vise det tydeligt.</span></p>
+<h3><span>Krav til din løsning</span></h3>
+<ul>
+<li>
+<p><span>Evaluering og revision skal være separate modelkald.</span></p>
+</li>
+<li>
+<p><span>Koden skal styre løkken og stopbetingelserne.</span></p>
+</li>
+<li>
+<p><span>Gem hvert resumé og den tilhørende feedback.</span></p>
+</li>
+<li>
+<p><span>Ugyldige eller ufuldstændige evaluatorsvar må ikke tælle som en godkendelse.</span></p>
+</li>
+<li>
+<p><span>Vis, hvorfor workflowet stoppede.</span></p>
+</li>
+</ul>
+<p><span>Den samme lokale model må gerne udføre begge roller. Det er instruktionerne og inputtet til de enkelte kald, der gør rollerne forskellige.</span></p>
+<h3><span>Undersøg resultatet</span></h3>
+<p><span>Sammenlign første og sidste resumé med dokumentet.</span></p>
+<p><span>Prøv også at indsætte en bevidst faktuel fejl i et resumé, før du sender det til evaluatoren. Opdager den fejlen?</span></p>
+<h3><span>Du er færdig, når …</span></h3>
+<p><span>Dit program automatisk kan evaluere, revidere og stoppe, og du kan følge hele forløbet i de gemte resultater.</span></p>
+<p><span>Mønstret kommer fra Anthropics </span><a href="https://www.anthropic.com/engineering/building-effective-agents"><span>Building effective agents</span></a><span>.</span></p><script src="https://instructure-uploads-eu.s3.eu-west-1.amazonaws.com/account_109130000000000001/attachments/668127/Loree-2.0.js"></script>
+</body></html>
