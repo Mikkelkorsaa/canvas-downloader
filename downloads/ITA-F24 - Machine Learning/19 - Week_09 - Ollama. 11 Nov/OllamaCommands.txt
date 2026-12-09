@@ -1,0 +1,11 @@
+De vigtigste kommandoer:
+ollama run <modelnavn>: Download og kør en model (f.eks. ollama run llama3).
+Hvis du allerede har modellen, starter den bare 
+
+chatten.ollama list: Se en liste over de modeller, du allerede har downloadet til din computer.
+
+ollama pull <modelnavn>: Download en model (eller opdater den) uden at starte en chat med det samme.
+
+ollama rm <modelnavn>: Slet en model for at frigøre plads.
+
+ollama ps: Se hvilke modeller der kører i hukommelsen lige nu
